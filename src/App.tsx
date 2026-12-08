@@ -5,14 +5,13 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import { useEffect, useState } from 'react';
-import CustomizedChip from './components/CustomizedChip';
 import Navbar from './layout/Navbar';
 import Section from './components/Sections';
 import Banner from './components/Banner';
 import Contact from './components/Contact';
 import { defaultLanguage, getPortfolioContent, type Language } from './i18n/portfolio';
 import ProjectsTimeline from './components/ProjectsTimeline';
-import SkillsGrid from './components/SkillsGrid';
+import FocusAreas from './components/FocusAreas';
 import Certifications from './components/Certifications';
 import type { ColorMode } from './theme';
 
@@ -44,24 +43,17 @@ function App({ colorMode, onColorModeChange }: AppProps) {
       />
       <Container component="main" maxWidth="lg">
         <Banner profile={content.profile} ctas={content.heroCtas} />
+        <Section boxId="certifications" title={content.sections.certifications}>
+          <Certifications verifyLabel={content.verifyCredential} />
+        </Section>
         <Section boxId="experience" title={content.sections.experience}>
           <ProjectsTimeline experience={content.experience} />
         </Section>
-        <Section boxId="skills" title={content.sections.skills}>
-          <SkillsGrid skillGroups={content.skillGroups} />
-        </Section>
-        <Section boxId="certifications" title={content.sections.certifications}>
-          <Certifications certifications={content.certifications} />
+        <Section boxId="focus" title={content.sections.focus}>
+          <FocusAreas areas={content.focusAreas} />
         </Section>
         <Section boxId="about" title={content.sections.about}>
-          <Stack spacing={3}>
-            {content.about.paragraphs.map((paragraph) => (
-              <Typography key={paragraph} color="text.secondary" sx={{ maxWidth: '68ch' }}>{paragraph}</Typography>
-            ))}
-            <Box component="ul" sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: '8px 32px', pl: 2, m: 0, color: 'text.secondary' }}>
-              {content.about.focusAreas.map((item) => <Typography key={item} component="li" variant="body2">{item}</Typography>)}
-            </Box>
-          </Stack>
+          <Typography color="text.secondary" sx={{ maxWidth: '68ch' }}>{content.about}</Typography>
         </Section>
         <Section boxId="education" title={content.sections.education}>
           <Stack spacing={4} divider={<Box sx={{ borderTop: '1px solid', borderColor: 'divider' }} />}>
@@ -94,18 +86,24 @@ function App({ colorMode, onColorModeChange }: AppProps) {
                   </Box>
                   <Typography sx={{ maxWidth: '65ch' }}>{project.outcome}</Typography>
                 </Box>
-                <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mb: 3 }}>
-                  {project.tech.map((item) => <CustomizedChip key={item} label={item} size="small" />)}
-                </Stack>
                 {project.link && (
-                  <Stack direction="row" spacing={1.5} useFlexGap flexWrap="wrap" sx={{ pt: 3, borderTop: '1px solid', borderColor: 'divider' }}>
+                  <Box sx={{ pt: 3, borderTop: '1px solid', borderColor: 'divider' }}>
                     <Button variant="outlined" href={project.link} target="_blank" rel="noreferrer" endIcon={<ArrowOutwardIcon sx={{ fontSize: '16px !important' }} />}>
                       {content.projectCtas.demo}
                     </Button>
-                    <Button variant="text" href={project.link} target="_blank" rel="noreferrer" sx={{ color: 'text.secondary' }}>
-                      {content.projectCtas.details}
-                    </Button>
-                  </Stack>
+                  </Box>
+                )}
+              </Box>
+            ))}
+            {content.publications.map(({ title, authors, venue, year, link }) => (
+              <Box component="article" key={`${title}-${year}`} sx={{ pt: 3, borderTop: '1px solid', borderColor: 'divider' }}>
+                <Typography component="h3" variant="h6" sx={{ mb: 1 }}>{title}</Typography>
+                <Typography color="text.secondary" variant="body2">{authors.join(', ')}</Typography>
+                <Typography color="text.secondary" variant="body2">{venue}, {year}</Typography>
+                {link && (
+                  <Button variant="outlined" href={link} target="_blank" rel="noreferrer" aria-label={`${content.projectCtas.publication} — ${title}`} sx={{ mt: 2 }} endIcon={<ArrowOutwardIcon sx={{ fontSize: '16px !important' }} />}>
+                    {content.projectCtas.publication}
+                  </Button>
                 )}
               </Box>
             ))}
@@ -120,7 +118,7 @@ function App({ colorMode, onColorModeChange }: AppProps) {
       </Container>
       <Container component="footer" maxWidth="lg">
         <Typography sx={{ py: 4, borderTop: '1px solid', borderColor: 'divider' }} color="text.secondary" variant="body2">
-          © {new Date().getFullYear()} {content.brand.copyrightName}. {content.footer.builtWith}
+          © {new Date().getFullYear()} {content.brand.copyrightName} · {content.footer.builtWith}
         </Typography>
       </Container>
     </Box>

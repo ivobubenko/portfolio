@@ -9,7 +9,14 @@ export type Project = {
   title: string;
   description: string;
   outcome: string;
-  tech: string[];
+  link?: string;
+};
+
+export type Publication = {
+  title: string;
+  authors: string[];
+  venue: string;
+  year: number;
   link?: string;
 };
 
@@ -17,7 +24,6 @@ export type Experience = {
   role: string;
   company: string;
   period: string;
-  technologies?: string[];
   details: string[];
 };
 
@@ -38,7 +44,7 @@ export type PortfolioContent = {
     about: string;
     experience: string;
     projects: string;
-    skills: string;
+    certifications: string;
     education: string;
     contact: string;
   };
@@ -46,6 +52,7 @@ export type PortfolioContent = {
     name: string;
     role: string;
     location: string;
+    tagline: string;
     summary: string;
   };
   heroCtas: {
@@ -55,34 +62,24 @@ export type PortfolioContent = {
   };
   projectCtas: {
     demo: string;
-    details: string;
+    publication: string;
   };
   sections: {
     about: string;
     experience: string;
+    focus: string;
     projects: string;
-    skills: string;
     certifications: string;
     education: string;
     languages: string;
     contact: string;
   };
-  about: {
-    paragraphs: string[];
-    focusAreas: string[];
-  };
+  about: string;
+  focusAreas: { title: string; description: string }[];
   projects: Project[];
+  publications: Publication[];
   experience: Experience[];
-  skillGroups: {
-    title: string;
-    items: string[];
-  }[];
-  certifications: {
-    name: string;
-    issuer: string;
-    link: string;
-    linkLabel: string;
-  }[];
+  verifyCredential: string;
   education: Education[];
   languages: string[];
   contact: {
