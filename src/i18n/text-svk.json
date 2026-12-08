@@ -7,179 +7,128 @@
   "nav": {
     "about": "O mne",
     "experience": "Skúsenosti",
-    "projects": "Projekty",
-    "skills": "Zručnosti",
+    "projects": "Projekty a publikácie",
+    "certifications": "Certifikácie",
     "education": "Vzdelanie",
     "contact": "Kontakt"
   },
   "profile": {
     "name": "Ivo Bubeňko, Ing.",
-    "role": "Cloud / DevOps inžinier",
-    "location": "Trebišov, Slovenská republika",
-    "summary": "Cloud/DevOps inžinier pracujúci na klientskych a interných projektoch s AWS, Kubernetes, Terraformom, CI/CD a automatizáciou cloudovej infraštruktúry. Držiteľ certifikácií AWS Certified Solutions Architect – Associate a Certified Kubernetes Administrator (CKA)."
+    "role": "Cloud & DevOps Engineer",
+    "location": "Trebišov, Slovensko",
+    "tagline": "Cloudová infraštruktúra, automatizácia a spoľahlivosť systémov.",
+    "summary": "Cloud & DevOps Engineer so zameraním na automatizáciu infraštruktúry, Kubernetes, nasadzovanie softvéru a bezpečnosť cloudu."
   },
   "heroCtas": {
-    "projects": "Zobraziť projekty",
-    "experience": "Pozrieť skúsenosti",
-    "contact": "Kontaktovať ma"
+    "projects": "Pozrieť projekty",
+    "experience": "Pracovné skúsenosti",
+    "contact": "Kontakt"
   },
   "projectCtas": {
-    "demo": "Otvoriť demo",
-    "details": "Zobraziť projekt"
+    "demo": "Vyskúšať AsphalesQR",
+    "publication": "Prečítať publikáciu"
   },
   "sections": {
-    "about": "O mne",
-    "experience": "Skúsenosti",
-    "projects": "Vybraný projekt",
-    "skills": "Zručnosti",
     "certifications": "Certifikácie",
+    "experience": "Pracovné skúsenosti",
+    "focus": "Odborné zameranie",
+    "about": "O mne",
     "education": "Vzdelanie",
+    "projects": "Projekty a publikácie",
     "languages": "Jazyky",
     "contact": "Kontakt"
   },
-  "about": {
-    "paragraphs": [
-      "V DevOpsGroup pracujem na klientskych a interných cloudových projektoch s AWS, Kubernetes, Terraformom a CI/CD. Venujem sa automatizácii infraštruktúry, úlohám v Kubernetes a riešeniu problémov cloudových prostredí.",
-      "Mám inžiniersky titul z informatiky na Technickej univerzite v Košiciach. Predtým som pracoval na frontendových a serverless riešeniach v ClinBi a na vývoji v SAP ABAP v Accenture."
-    ],
-    "focusAreas": [
-      "cloudová infraštruktúra AWS",
-      "úlohy v Kubernetes",
-      "Terraform a CloudFormation",
-      "automatizácia CI/CD",
-      "riešenie problémov infraštruktúry",
-      "serverless aplikácie",
-      "vývoj v SAP ABAP"
-    ]
-  },
+  "about": "Profesijne som začínal vo vývoji softvéru, odkiaľ som sa postupne presunul k cloudovej infraštruktúre, automatizácii a spoľahlivosti systémov. Vyštudoval som informatiku na Technickej univerzite v Košiciach. Medzi moje hlavné odborné záujmy patrí cloudová architektúra, bezpečnosť infraštruktúry a zefektívňovanie vývojových procesov.",
+  "focusAreas": [
+    {
+      "title": "Cloudová infraštruktúra",
+      "description": "Návrh infraštruktúry, tvorba Terraform šablón a automatizácia nasadzovania cloudových zdrojov."
+    },
+    {
+      "title": "Kubernetes a platformové inžinierstvo",
+      "description": "Správa Kubernetes prostredí a automatizácia nasadzovania aplikácií."
+    },
+    {
+      "title": "CI/CD a vývojové procesy",
+      "description": "Tvorba opakovane použiteľných CI/CD pipeline, automatizované kontroly a zlepšovanie vývojových procesov."
+    },
+    {
+      "title": "Monitoring a spoľahlivosť systémov",
+      "description": "Monitoring, centralizovaný zber logov, diagnostika problémov a obnova infraštruktúry."
+    },
+    {
+      "title": "Cloudová bezpečnosť a DevSecOps",
+      "description": "Správa prístupov, bezpečnosť infraštruktúry a automatizácia bezpečnostných kontrol."
+    },
+    {
+      "title": "Optimalizácia infraštruktúry a nákladov",
+      "description": "Analýza využitia zdrojov, kapacít infraštruktúry a prevádzkových nákladov."
+    }
+  ],
   "projects": [
     {
       "title": "AsphalesQR",
-      "description": "Diplomový projekt na overovanie digitálne podpísaného obsahu QR kódov priamo v prehliadači.",
-      "outcome": "Navrhol serverovú architektúru podpisovania pomocou AWS KMS a ES256, vytvoril overovanie QR kódov v prehliadači pomocou kryptografie s verejným kľúčom a nasadil potrebnú infraštruktúru AWS.",
-      "tech": [
-        "AWS KMS",
-        "API Gateway",
-        "Lambda",
-        "Cognito",
-        "S3",
-        "CloudFront",
-        "ES256",
-        "COSE"
-      ],
+      "description": "Riešenie na overovanie digitálne podpísaného obsahu QR kódov priamo v prehliadači, vytvorené v rámci diplomovej práce.",
+      "outcome": "Návrh architektúry digitálneho podpisovania pomocou AWS KMS a ES256, implementácia overovania verejným kľúčom v prehliadači a nasadenie potrebnej infraštruktúry v AWS.",
       "link": "https://asphalesqr.com"
     }
   ],
+  "publications": [],
   "experience": [
     {
-      "role": "Junior DevOps Engineer",
+      "role": "DevOps Engineer",
       "company": "DevOpsGroup s. r. o.",
-      "period": "jún 2026 - súčasnosť",
-      "technologies": ["AWS", "Kubernetes", "Terraform", "CI/CD"],
+      "period": "jún 2026 – súčasnosť",
       "details": [
-        "Prispievam ku klientskym a interným cloudovým projektom s AWS, Kubernetes, Terraformom a CI/CD.",
-        "Pracujem na automatizácii cloudovej infraštruktúry, úlohách v Kubernetes a riešení problémov infraštruktúry v projektových prostrediach.",
-        "Spolupracujem s technickými tímami a ďalšími zainteresovanými stranami na nasadzovaní, infraštruktúre a cloudovej platforme."
+        "Návrh a automatizácia cloudovej infraštruktúry pomocou opakovane použiteľných IaC konfigurácií.",
+        "Tvorba a údržba CI/CD pipeline s automatizovanými kontrolami a riadeným nasadzovaním zmien.",
+        "Budovanie monitorovacích riešení v Kubernetes, diagnostika prevádzkových problémov a zvyšovanie spoľahlivosti infraštruktúry.",
+        "Integrácia bezpečnostných kontrol do správy infraštruktúry a procesov nasadzovania softvéru.",
+        "Návrh a prezentácia technických riešení a zlepšení vývojových procesov."
+      ]
+    },
+    {
+      "role": "Junior SAP ABAP Developer",
+      "company": "Accenture, s. r. o.",
+      "period": "apríl 2024 – máj 2026",
+      "details": [
+        "Vývoj a údržba testovacích služieb v SAP ABAP podľa funkčných požiadaviek.",
+        "Analýza a odstraňovanie softvérových chýb s dôrazom na spoľahlivosť systému."
       ]
     },
     {
       "role": "Frontend Developer",
       "company": "ClinBi",
-      "period": "august 2025 - december 2025",
-      "technologies": [
-        "Svelte",
-        "Node.js",
-        "AWS S3",
-        "CloudFront",
-        "Lambda",
-        "SAM",
-        "RDS",
-        "GitLab CI/CD",
-        "AWS CLI"
-      ],
+      "period": "august 2025 – december 2025",
       "details": [
-        "Implementoval GitLab CI/CD pipeline na nasadzovanie Svelte frontendových prostredí do Amazon S3 a CloudFront.",
-        "Automatizoval invalidáciu vyrovnávacej pamäte CloudFront pomocou AWS CLI pre opakovateľné nasadenia.",
-        "Prispieval k serverless backendu v AWS SAM a Node.js s využitím Lambda a Amazon RDS vrátane autorizačnej funkcionality."
-      ]
-    },
-    {
-      "role": "Junior SAP ABAP Developer",
-      "company": "Accenture, s.r.o.",
-      "period": "apríl 2024 - máj 2026",
-      "details": [
-        "Vyvíjal a udržiaval testovacie služby v SAP ABAP podľa funkčných požiadaviek.",
-        "Analyzoval príčiny a odstraňoval softvérové chyby, čím prispieval k optimalizácii procesov a spoľahlivosti systému."
+        "Tvorba GitLab CI/CD pipeline na automatizované nasadzovanie frontendových aplikácií do AWS.",
+        "Automatizácia invalidácie cache v CloudFront pre opakovateľné nasadzovanie aplikácií.",
+        "Spolupráca na vývoji serverless backendu a autorizačných mechanizmov v Node.js."
       ]
     }
   ],
-  "skillGroups": [
-    {
-      "title": "Vývoj a skriptovanie",
-      "items": ["JavaScript", "Node.js", "SAP ABAP", "Bash / Shell"]
-    },
-    {
-      "title": "Cloud & AWS",
-      "items": [
-        "AWS", "IAM", "VPC", "EC2", "EKS", "S3", "RDS", "Lambda", "CloudFront", "Route 53", "KMS", "AWS SAM"
-      ]
-    },
-    {
-      "title": "Infraštruktúra ako kód",
-      "items": ["CloudFormation", "Terraform"]
-    },
-    {
-      "title": "Kontajnery a Kubernetes",
-      "items": ["Kubernetes", "Docker", "Helm", "kubectl", "RBAC", "sieťovanie", "úložiská", "plánovanie úloh", "riešenie problémov"]
-    },
-    {
-      "title": "CI/CD a Git",
-      "items": ["GitLab CI/CD", "GitHub Actions", "Git"]
-    },
-    {
-      "title": "Web",
-      "items": ["Svelte", "React", "Tailwind CSS"]
-    }
-  ],
-  "certifications": [
-    {
-      "name": "AWS Certified Solutions Architect – Associate",
-      "issuer": "Amazon Web Services · 2026",
-      "link": "https://www.credly.com/users/ivo-bubenko.62272922/badges/credly",
-      "linkLabel": "Zobraziť certifikát na Credly"
-    },
-    {
-      "name": "Certified Kubernetes Administrator (CKA)",
-      "issuer": "The Linux Foundation / CNCF · 2026",
-      "link": "https://www.credly.com/users/ivo-bubenko.62272922/badges/credly",
-      "linkLabel": "Zobraziť certifikát na Credly"
-    }
-  ],
+  "verifyCredential": "Overiť certifikáciu",
   "education": [
     {
-      "school": "Technická univerzita v Košiciach - Fakulta elektrotechniky a informatiky",
+      "school": "Technická univerzita v Košiciach – Fakulta elektrotechniky a informatiky",
       "program": "Informatika, inžinierske štúdium (Ing.)",
-      "period": "september 2024 - jún 2026",
+      "period": "september 2024 – jún 2026",
       "details": ["Diplomová práca: Securing QR Code Integrity"]
     },
     {
-      "school": "Technická univerzita v Košiciach - Fakulta elektrotechniky a informatiky",
+      "school": "Technická univerzita v Košiciach – Fakulta elektrotechniky a informatiky",
       "program": "Informatika, bakalárske štúdium (Bc.)",
-      "period": "september 2021 - jún 2024"
+      "period": "september 2021 – jún 2024"
     }
   ],
-  "languages": [
-    "Angličtina - vyššia stredne pokročilá úroveň, B2",
-    "Nemčina - začiatočník, A1"
-  ],
+  "languages": ["Angličtina – B2", "Nemčina – A1"],
   "contact": {
-    "text": "Kontaktujte ma v súvislosti s cloudovou infraštruktúrou, Kubernetes, CI/CD alebo projektom AsphalesQR.",
+    "text": "Priestor na odbornú diskusiu, profesijné kontakty a spoluprácu.",
     "links": [
       {
-        "title": "Kontakt",
+        "title": "E-mail",
         "variant": "contained",
-        "link": "mailto:ivo.bub@gmail.com",
-        "rel": " "
+        "link": "mailto:ivo.bub@gmail.com"
       },
       {
         "title": "GitHub",
@@ -188,14 +137,10 @@
       {
         "title": "LinkedIn",
         "link": "https://www.linkedin.com/in/ivo-bubenko-07788529a/"
-      },
-      {
-        "title": "AsphalesQR demo",
-        "link": "https://asphalesqr.com"
       }
     ]
   },
   "footer": {
-    "builtWith": "Postavené na React, TypeScript a Material UI."
+    "builtWith": "Vytvorené pomocou Reactu, TypeScriptu a Material UI."
   }
 }

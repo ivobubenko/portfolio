@@ -20,7 +20,7 @@ type NavbarLabels = {
   about: string;
   experience: string;
   projects: string;
-  skills: string;
+  certifications: string;
   education: string;
   contact: string;
 };
@@ -44,13 +44,16 @@ function Navbar({
 }) {
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
   const pages = [
-    { label: labels.projects, href: '#projects' },
+    { label: labels.certifications, href: '#certifications' },
     { label: labels.experience, href: '#experience' },
-    { label: labels.skills, href: '#skills' },
     { label: labels.about, href: '#about' },
     { label: labels.education, href: '#education' },
-    { label: labels.contact, href: '#contact' },
+    { label: labels.projects, href: '#projects' },
   ];
+  const contactPage = { label: labels.contact, href: '#contact' };
+  const colorModeLabel = colorMode === 'dark'
+    ? (language === 'sk' ? 'Prepnúť na svetlý režim' : 'Use light mode')
+    : (language === 'sk' ? 'Prepnúť na tmavý režim' : 'Use dark mode');
 
   const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElNav(event.currentTarget);
@@ -96,7 +99,7 @@ function Navbar({
           <Box sx={{ display: { xs: 'flex', lg: 'none' } }}>
             <IconButton
               size="large"
-              aria-label="open navigation"
+              aria-label={language === 'sk' ? 'Otvoriť navigáciu' : 'Open navigation'}
               aria-controls={anchorElNav ? 'menu-appbar' : undefined}
               aria-expanded={Boolean(anchorElNav)}
               aria-haspopup="true"
@@ -121,7 +124,7 @@ function Navbar({
               onClose={handleCloseNavMenu}
               sx={{ display: { xs: 'block', lg: 'none' } }}
             >
-              {pages.map((page) => (
+              {[...pages, contactPage].map((page) => (
                 <MenuItem key={page.label} component="a" href={page.href} onClick={handleCloseNavMenu}>
                   {page.label}
                 </MenuItem>
@@ -164,14 +167,14 @@ function Navbar({
           <Button
             variant="outlined"
             color="primary"
-            href="#contact"
+            href={contactPage.href}
             sx={{ display: { xs: 'none', lg: 'inline-flex' } }}
           >
-            {labels.contact}
+            {contactPage.label}
           </Button>
-          <Tooltip title={colorMode === 'dark' ? 'Use light mode' : 'Use dark mode'}>
+          <Tooltip title={colorModeLabel}>
             <IconButton
-              aria-label={colorMode === 'dark' ? 'Use light mode' : 'Use dark mode'}
+              aria-label={colorModeLabel}
               onClick={onColorModeChange}
               color="inherit"
               sx={{ ml: { xs: 0, lg: 1 } }}
