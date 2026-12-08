@@ -45,7 +45,7 @@ function LanguageBtn({ language, onLanguageChange }: LanguageBtnProps) {
         aria-controls={open ? 'language-menu' : undefined}
         aria-expanded={open ? 'true' : undefined}
         aria-haspopup="menu"
-        aria-label="Change language"
+        aria-label={language === 'sk' ? 'Zmeniť jazyk' : 'Change language'}
         color="inherit"
         onClick={handleOpen}
         endIcon={<KeyboardArrowDownIcon sx={{ fontSize: 16 }} />}
@@ -59,7 +59,7 @@ function LanguageBtn({ language, onLanguageChange }: LanguageBtnProps) {
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
-        MenuListProps={{ 'aria-label': 'Language options' }}
+        MenuListProps={{ 'aria-label': language === 'sk' ? 'Výber jazyka' : 'Language options' }}
       >
         {languageOptions.map((option) => (
           <MenuItem

@@ -1,35 +1,28 @@
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
+import { Box, Link, Typography } from '@mui/material';
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
+import { certifications } from '../i18n/certifications';
 
-type Certification = { name: string; issuer: string; link: string; linkLabel: string };
-type CertificationsProps = { certifications: Certification[] };
-
-function Certifications({ certifications }: CertificationsProps) {
+export default function Certifications({ verifyLabel }: { verifyLabel: string }) {
     return (
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: { xs: 4, sm: 6 } }}>
-            {certifications.map((certification) => (
-                <Box
-                    key={certification.name}
-                    component="a"
-                    href={certification.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    sx={{
-                        display: 'flex', flexDirection: 'column', alignItems: 'flex-start', color: 'text.primary', textDecoration: 'none',
-                        '& .credential-link': { transition: 'color 180ms ease', textUnderlineOffset: '4px' },
-                        '&:hover .credential-link': { textDecoration: 'underline', color: 'primary.dark' },
-                    }}
-                >
-                    <Typography component="h3" variant="h6" sx={{ mb: 1 }}>{certification.name}</Typography>
-                    <Typography color="text.secondary" variant="body2" sx={{ mb: 3 }}>{certification.issuer}</Typography>
-                    <Typography className="credential-link" component="span" variant="body2" sx={{ mt: 'auto', display: 'inline-flex', gap: 1, alignItems: 'center', color: 'primary.main', minHeight: 44, fontWeight: 600 }}>
-                        {certification.linkLabel}<ArrowOutwardIcon sx={{ fontSize: 16, flexShrink: 0 }} />
-                    </Typography>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: 2, md: 3 } }}>
+            {certifications.map(({ name, issuer, credentialUrl, badge }) => (
+                <Box component="article" key={name} sx={{ display: 'flex', flexDirection: 'column', p: 2, bgcolor: 'background.paper', border: '1px solid', borderColor: 'divider', borderRadius: 1 }}>
+                    <Box component="img" src={badge} alt="" width={80} height={80} sx={{ objectFit: 'contain', mb: 1.5 }} />
+                    <Typography component="h3" variant="h6" sx={{ mb: 0.5 }}>{name}</Typography>
+                    <Typography color="text.secondary" variant="body2" sx={{ mb: 1 }}>{issuer}</Typography>
+                    <Link
+                        href={credentialUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${verifyLabel} — ${name}`}
+                        variant="body2"
+                        underline="always"
+                        sx={{ mt: 'auto', display: 'inline-flex', alignSelf: 'flex-start', alignItems: 'center', gap: 1, minHeight: 44, fontWeight: 600, textUnderlineOffset: '4px' }}
+                    >
+                        {verifyLabel}<ArrowOutwardIcon sx={{ fontSize: 16, flexShrink: 0 }} />
+                    </Link>
                 </Box>
             ))}
         </Box>
     );
 }
-
-export default Certifications;

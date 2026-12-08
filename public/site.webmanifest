@@ -1,7 +1,7 @@
 {
   "name": "Ivo Bubeňko Portfolio",
   "short_name": "Ivo Bubeňko",
-  "description": "Software developer portfolio focused on AWS, web development, CI/CD, and secure digital systems.",
+  "description": "Cloud & DevOps engineering portfolio covering cloud infrastructure, automation and software deployment.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7f5f0",

@@ -7,176 +7,128 @@
   "nav": {
     "about": "About",
     "experience": "Experience",
-    "projects": "Projects",
-    "skills": "Skills",
+    "projects": "Projects & Publications",
+    "certifications": "Certifications",
     "education": "Education",
     "contact": "Contact"
   },
   "profile": {
     "name": "Ivo Bubeňko, Ing.",
-    "role": "Cloud / DevOps Engineer",
-    "location": "Trebišov, Slovak Republic",
-    "summary": "Cloud/DevOps Engineer working on client-facing and internal projects with AWS, Kubernetes, Terraform, CI/CD and cloud infrastructure automation. AWS Certified Solutions Architect – Associate and Certified Kubernetes Administrator (CKA)."
+    "role": "Cloud & DevOps Engineer",
+    "location": "Trebišov, Slovakia",
+    "tagline": "Cloud infrastructure, automation and system reliability.",
+    "summary": "Cloud & DevOps Engineer focused on infrastructure automation, Kubernetes, software delivery and cloud security."
   },
   "heroCtas": {
-    "projects": "View my projects",
-    "experience": "See my experience",
-    "contact": "Contact Me"
+    "projects": "Explore projects",
+    "experience": "View experience",
+    "contact": "Get in touch"
   },
   "projectCtas": {
-    "demo": "Open Demo",
-    "details": "View Project"
+    "demo": "Explore AsphalesQR",
+    "publication": "Read publication"
   },
   "sections": {
-    "about": "About",
-    "experience": "Experience",
-    "projects": "Featured Project",
-    "skills": "Skills",
     "certifications": "Certifications",
+    "experience": "Professional Experience",
+    "focus": "Engineering Focus",
+    "about": "About Me",
     "education": "Education",
+    "projects": "Projects & Publications",
     "languages": "Languages",
     "contact": "Contact"
   },
-  "about": {
-    "paragraphs": [
-      "I work on client-facing and internal cloud projects at DevOpsGroup, using AWS, Kubernetes, Terraform and CI/CD. My work includes infrastructure automation, Kubernetes workloads and cloud platform troubleshooting.",
-      "I hold a Master's degree in Informatics from the Technical University of Košice. My earlier experience spans frontend and serverless development at ClinBi and SAP ABAP development at Accenture."
-    ],
-    "focusAreas": [
-      "AWS cloud infrastructure",
-      "Kubernetes workloads",
-      "Terraform and CloudFormation",
-      "CI/CD automation",
-      "infrastructure troubleshooting",
-      "serverless applications",
-      "SAP ABAP development"
-    ]
-  },
+  "about": "With a background in software development and a master's degree in informatics, my professional focus has shifted towards cloud infrastructure, platform engineering and system reliability. Particularly interested in cloud architecture, infrastructure security and the engineering practices behind reliable software delivery.",
+  "focusAreas": [
+    {
+      "title": "Cloud Infrastructure",
+      "description": "Infrastructure design, reusable Terraform templates and automated resource provisioning."
+    },
+    {
+      "title": "Kubernetes & Platform Engineering",
+      "description": "Management of Kubernetes environments and automation of application deployments."
+    },
+    {
+      "title": "CI/CD & Software Delivery",
+      "description": "Reusable pipelines, automated validation and development workflow improvements."
+    },
+    {
+      "title": "Observability & Reliability",
+      "description": "Monitoring, centralized logging, troubleshooting and infrastructure recovery."
+    },
+    {
+      "title": "Cloud Security & DevSecOps",
+      "description": "Access management, infrastructure security and automated security controls."
+    },
+    {
+      "title": "Infrastructure & Cost Optimization",
+      "description": "Analysis of resource utilization, infrastructure capacity and operational costs."
+    }
+  ],
   "projects": [
     {
       "title": "AsphalesQR",
-      "description": "Master's thesis project for browser-based verification of digitally signed QR content.",
-      "outcome": "Designed a server-side signing architecture with AWS KMS and ES256, implemented public-key QR verification in the browser, and deployed the supporting AWS infrastructure and web workflow.",
-      "tech": [
-        "AWS KMS",
-        "API Gateway",
-        "Lambda",
-        "Cognito",
-        "S3",
-        "CloudFront",
-        "ES256",
-        "COSE"
-      ],
+      "description": "A solution for verifying digitally signed QR code content directly in the browser, developed as part of a master's thesis.",
+      "outcome": "Designed a cloud-based digital signing architecture using AWS KMS and ES256, implemented browser-side public-key verification and deployed the supporting AWS infrastructure.",
       "link": "https://asphalesqr.com"
     }
   ],
+  "publications": [],
   "experience": [
     {
-      "role": "Junior DevOps Engineer",
+      "role": "DevOps Engineer",
       "company": "DevOpsGroup s. r. o.",
-      "period": "June 2026 - Present",
-      "technologies": ["AWS", "Kubernetes", "Terraform", "CI/CD"],
+      "period": "June 2026 – Present",
       "details": [
-        "Contribute to client-facing and internal cloud projects using AWS, Kubernetes, Terraform and CI/CD.",
-        "Work on cloud infrastructure automation, Kubernetes workloads and infrastructure troubleshooting across project environments.",
-        "Collaborate with engineering teams and stakeholders on deployment, infrastructure and cloud platform tasks."
+        "Design and automation of cloud infrastructure using reusable Infrastructure as Code configurations.",
+        "Development and maintenance of CI/CD pipelines with automated validation and deployment controls.",
+        "Implementation of Kubernetes monitoring and logging solutions, infrastructure troubleshooting and reliability improvements.",
+        "Integration of security controls into infrastructure and software delivery workflows.",
+        "Design and presentation of technical solutions and development process improvements."
+      ]
+    },
+    {
+      "role": "Junior SAP ABAP Developer",
+      "company": "Accenture, s. r. o.",
+      "period": "April 2024 – May 2026",
+      "details": [
+        "Developed and maintained SAP ABAP test services based on functional requirements.",
+        "Investigated and resolved software defects to support system reliability."
       ]
     },
     {
       "role": "Frontend Developer",
       "company": "ClinBi",
-      "period": "August 2025 - December 2025",
-      "technologies": [
-        "Svelte",
-        "Node.js",
-        "AWS S3",
-        "CloudFront",
-        "Lambda",
-        "SAM",
-        "RDS",
-        "GitLab CI/CD",
-        "AWS CLI"
-      ],
+      "period": "August 2025 – December 2025",
       "details": [
-        "Implemented a GitLab CI/CD pipeline for deploying Svelte frontend environments to Amazon S3 and CloudFront.",
-        "Automated CloudFront cache invalidation through AWS CLI for repeatable deployments.",
-        "Contributed to an AWS SAM / Node.js serverless backend using Lambda and Amazon RDS, including authorization functionality."
-      ]
-    },
-    {
-      "role": "Junior SAP ABAP Developer",
-      "company": "Accenture, s.r.o.",
-      "period": "April 2024 - May 2026",
-      "details": [
-        "Developed and maintained SAP ABAP test services based on functional requirements.",
-        "Debugged software issues and performed root-cause analysis, contributing to process optimization and system reliability."
+        "Developed GitLab CI/CD workflows for automated frontend deployments to AWS.",
+        "Automated CloudFront cache invalidation to support repeatable application releases.",
+        "Contributed to serverless backend development and authorization logic using Node.js."
       ]
     }
   ],
-  "skillGroups": [
-    {
-      "title": "Development & Scripting",
-      "items": ["JavaScript", "Node.js", "SAP ABAP", "Bash / Shell"]
-    },
-    {
-      "title": "Cloud & AWS",
-      "items": [
-        "AWS", "IAM", "VPC", "EC2", "EKS", "S3", "RDS", "Lambda", "CloudFront", "Route 53", "KMS", "AWS SAM"
-      ]
-    },
-    {
-      "title": "Infrastructure as Code",
-      "items": ["CloudFormation", "Terraform"]
-    },
-    {
-      "title": "Containers & Kubernetes",
-      "items": ["Kubernetes", "Docker", "Helm", "kubectl", "RBAC", "networking", "storage", "workload scheduling", "troubleshooting"]
-    },
-    {
-      "title": "CI/CD & Git",
-      "items": ["GitLab CI/CD", "GitHub Actions", "Git"]
-    },
-    {
-      "title": "Web",
-      "items": ["Svelte", "React", "Tailwind CSS"]
-    }
-  ],
-  "certifications": [
-    {
-      "name": "AWS Certified Solutions Architect – Associate",
-      "issuer": "Amazon Web Services · 2026",
-      "link": "https://www.credly.com/users/ivo-bubenko.62272922/badges/credly",
-      "linkLabel": "View credential on Credly"
-    },
-    {
-      "name": "Certified Kubernetes Administrator (CKA)",
-      "issuer": "The Linux Foundation / CNCF · 2026",
-      "link": "https://www.credly.com/users/ivo-bubenko.62272922/badges/credly",
-      "linkLabel": "View credential on Credly"
-    }
-  ],
+  "verifyCredential": "Verify credential",
   "education": [
     {
-      "school": "Technical University of Košice - Faculty of Electrical Engineering and Informatics",
+      "school": "Technical University of Košice – Faculty of Electrical Engineering and Informatics",
       "program": "Informatics, Master's degree (Ing.)",
-      "period": "September 2024 - June 2026",
-      "details": ["Diploma thesis: Securing QR Code Integrity"]
+      "period": "September 2024 – June 2026",
+      "details": ["Master's thesis: Securing QR Code Integrity"]
     },
     {
-      "school": "Technical University of Košice - Faculty of Electrical Engineering and Informatics",
+      "school": "Technical University of Košice – Faculty of Electrical Engineering and Informatics",
       "program": "Informatics, Bachelor's degree (Bc.)",
-      "period": "September 2021 - June 2024"
+      "period": "September 2021 – June 2024"
     }
   ],
-  "languages": ["English - Upper-intermediate, B2", "German - Beginner, A1"],
+  "languages": ["English – B2", "German – A1"],
   "contact": {
-    "text": "Get in touch about cloud infrastructure, Kubernetes, CI/CD or the AsphalesQR project.",
+    "text": "Open to professional connections, technical discussions and collaboration.",
     "links": [
       {
-        "title": "Contact me",
+        "title": "Email",
         "variant": "contained",
-        "link": "mailto:ivo.bub@gmail.com",
-        "rel": " "
+        "link": "mailto:ivo.bub@gmail.com"
       },
       {
         "title": "GitHub",
@@ -185,14 +137,10 @@
       {
         "title": "LinkedIn",
         "link": "https://www.linkedin.com/in/ivo-bubenko-07788529a/"
-      },
-      {
-        "title": "AsphalesQR demo",
-        "link": "https://asphalesqr.com"
       }
     ]
   },
   "footer": {
-    "builtWith": "Built with React, TypeScript, and Material UI."
+    "builtWith": "Built with React, TypeScript and Material UI."
   }
 }
