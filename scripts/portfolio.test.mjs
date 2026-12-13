@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
 const read = path => readFileSync(path, 'utf8');
-for (const [lang, file, locale] of [['en', 'index.html', 'eng'], ['sk', 'sk.html', 'svk']]) {
+for (const [lang, file, locale] of [['en', 'index.html', 'eng'], ['sk', 'sk/index.html', 'svk']]) {
   const page = read('dist/' + file);
   const content = JSON.parse(read('src/i18n/text-' + locale + '.json'));
   const metadata = JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
-  const [person, article] = metadata['@graph'];
+  const person = metadata['@graph'].find(node => node['@type'] === 'Person');
+  const article = metadata['@graph'].find(node => node['@type'] === 'ScholarlyArticle');
 
   test(lang + ' renders crawlable content and navigation', () => {
     assert.ok(page.includes('<html lang="' + lang + '">'));
@@ -35,7 +36,9 @@ for (const [lang, file, locale] of [['en', 'index.html', 'eng'], ['sk', 'sk.html
 
   test(lang + ' uses LinkedIn for contact', () => {
     const section = page.match(/<section id="contact".*?<\/section>/s)[0];
-    assert.match(section, /href="https:\/\/www\.linkedin\.com\/in\/ivo-bubenko-07788529a\//);
+    const linkedIn = content.contact.links.find(item => item.title === 'LinkedIn').link;
+    assert.equal(new URL(linkedIn).hostname, 'www.linkedin.com');
+    assert.ok(section.includes('href="' + linkedIn + '"'));
     assert.doesNotMatch(page, /mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);
   });
 }

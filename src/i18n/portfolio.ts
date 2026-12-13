@@ -7,6 +7,7 @@ export type Language = (typeof supportedLanguages)[number];
 export type PortfolioContent = ReturnType<typeof withFocusAreas>;
 export type Experience = PortfolioContent['experience'][number];
 export const defaultLanguage: Language = 'en';
+export const languagePaths: Record<Language, string> = { en: '/', sk: '/sk/' };
 
 function withFocusAreas(content: typeof englishContent) {
   return {

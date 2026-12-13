@@ -1,6 +1,6 @@
-import saaBadge from '../assets/certifications/saa.png';
-import ckaBadge from '../assets/certifications/cka.png';
-import aceBadge from '../assets/certifications/ace.png';
+import saaBadge from '../assets/certifications/web/saa.png';
+import ckaBadge from '../assets/certifications/web/cka.png';
+import aceBadge from '../assets/certifications/web/ace.png';
 
 export type Certification = {
   name: string;

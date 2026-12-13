@@ -30,10 +30,7 @@
     "location": "Trebišov, Slovensko",
     "tagline": "Cloudová infraštruktúra, automatizácia a spoľahlivosť systémov.",
     "summary": "Cloud & DevOps Engineer so zameraním na automatizáciu infraštruktúry, Kubernetes, nasadzovanie softvéru a bezpečnosť cloudu.",
-    "headline": [
-      "Infraštruktúra.",
-      "Do detailu."
-    ],
+    "headline": ["Infraštruktúra.", "Do detailu."],
     "intro": "Som ",
     "bio": "Navrhujem a automatizujem cloudovú infraštruktúru, Kubernetes platformy a bezpečné nasadzovanie softvéru."
   },
@@ -150,9 +147,7 @@
       "school": "Technická univerzita v Košiciach – Fakulta elektrotechniky a informatiky",
       "program": "Informatika, inžinierske štúdium (Ing.)",
       "period": "september 2024 – jún 2026",
-      "details": [
-        "Diplomová práca: Securing QR Code Integrity"
-      ]
+      "details": ["Diplomová práca: Securing QR Code Integrity"]
     },
     {
       "school": "Technická univerzita v Košiciach – Fakulta elektrotechniky a informatiky",
@@ -160,16 +155,13 @@
       "period": "september 2021 – jún 2024"
     }
   ],
-  "languages": [
-    "Angličtina – B2",
-    "Nemčina – A1"
-  ],
+  "languages": ["Angličtina – B2", "Nemčina – A1"],
   "contact": {
     "text": "Priestor na odbornú diskusiu, profesijné kontakty a spoluprácu.",
     "links": [
       {
         "title": "LinkedIn",
-        "link": "https://www.linkedin.com/in/ivo-bubenko-07788529a/"
+        "link": "https://www.linkedin.com/in/ivo-bubeňko-07788529a"
       },
       {
         "title": "GitHub",
@@ -196,7 +188,9 @@
     "play": "Spustiť animácie"
   },
   "meta": {
-    "description": "Ivo Bubeňko je Cloud & DevOps Engineer so skúsenosťami s cloudovou infraštruktúrou, automatizáciou a nasadzovaním softvéru.",
-    "social": "Cloudová infraštruktúra, automatizácia a nasadzovanie softvéru."
+    "title": "Ivo Bubeňko | Cloud a DevOps inžinier",
+    "description": "Ivo Bubeňko, cloud a DevOps inžinier so zameraním na AWS, Kubernetes, Terraform, automatizáciu CI/CD, spoľahlivosť a bezpečnosť infraštruktúry.",
+    "social": "Skúsenosti Iva Bubeňka s cloudovou infraštruktúrou, odborné certifikácie a výskum overovania digitálne podpísaných QR kódov.",
+    "imageAlt": "Ivo Bubeňko, Cloud & DevOps Engineer, s ilustráciou oblastí cloudového inžinierstva."
   }
 }

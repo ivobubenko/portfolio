@@ -8,7 +8,7 @@ export default function Certifications({ title, verifyLabel }: { title: string; 
       <div>
         {certifications.map(({ name, issuer, credentialUrl, badge }) => (
           <a key={name} href={credentialUrl} target="_blank" rel="noreferrer" aria-label={verifyLabel + ' — ' + name}>
-            <img src={badge} alt={issuer} width="82" height="82" decoding="async" />
+            <img src={badge} alt={issuer} width="82" height="82" loading="lazy" decoding="async" fetchPriority="low" />
             <div>
               <h3>{name}</h3>
               <span>{verifyLabel}<Icon name="upRight" size={14} /></span>

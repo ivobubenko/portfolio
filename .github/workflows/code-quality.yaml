@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   code-quality:
-    name: Lint and Conventional Commits
+    name: Lint, static site checks and Conventional Commits
     runs-on: ubuntu-latest
 
     steps:
@@ -33,6 +33,18 @@ jobs:
 
       - name: ESLint
         run: npm run lint
+
+      - name: Test production build and SEO
+        run: |
+          npm test
+          npm run validate:seo
+
+      - name: Verify preview exclusion
+        env:
+          PORTFOLIO_ENV: preview
+        run: |
+          npm run build
+          npm run validate:seo
 
       - name: Validate Conventional Commits
         env:

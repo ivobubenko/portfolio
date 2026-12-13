@@ -38,7 +38,7 @@ function boot({ dark = false, saved = null, blocked = false } = {}) {
 }
 
 test('both languages load the same appearance script before content', () => {
-  for (const file of ['index.html', 'sk.html']) {
+  for (const file of ['index.html', 'sk/index.html']) {
     const html = read(file);
     assert.ok(html.split('</head>')[0].includes('<script src="/appearance.js"></script>'));
     assert.doesNotMatch(html, / style="|<script>/);

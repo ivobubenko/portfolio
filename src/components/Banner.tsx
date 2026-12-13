@@ -8,12 +8,12 @@ export default function Banner({ content, paused, onPause }: {
 }) {
   const { profile, brand, heroCtas, contact, topology } = content;
   return (
-    <section className="hero" aria-labelledby="headline">
+    <section className="hero" aria-labelledby="engineer-name engineer-role">
       <div className="wrap hero-layout">
         <div className="hero-copy">
-          <p className="role mono"><span />{profile.role}</p>
+          <p id="engineer-role" className="role mono"><span />{profile.role}</p>
           <h1 id="headline">{profile.headline[0]} <span>{profile.headline[1]}</span></h1>
-          <p className="intro">{profile.intro}<strong>{brand.displayName}</strong>. {profile.bio}</p>
+          <p className="intro">{profile.intro}<strong id="engineer-name">{brand.displayName}</strong>. {profile.bio}</p>
           <div className="actions">
             <a className="button primary" href="#experience">{heroCtas.experience}<Icon name="down" /></a>
             <a className="button" href="#projects">{heroCtas.projects}<Icon name="upRight" /></a>
