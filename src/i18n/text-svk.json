@@ -2,26 +2,41 @@
   "brand": {
     "desktopTitle": "IVO BUBEŇKO",
     "mobileTitle": "IVO",
-    "copyrightName": "Ivo Bubeňko, Ing."
+    "copyrightName": "Ivo Bubeňko, Ing.",
+    "displayName": "Ivo Bubeňko"
   },
   "nav": {
     "about": "O mne",
     "experience": "Skúsenosti",
-    "projects": "Projekty a publikácie",
+    "projects": "Výskum",
     "certifications": "Certifikácie",
     "education": "Vzdelanie",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "focus": "Zameranie",
+    "menu": "Menu",
+    "appearance": {
+      "label": "Vzhľad",
+      "light": "Svetlý",
+      "dark": "Tmavý",
+      "system": "Podľa systému"
+    },
+    "skip": "Preskočiť na obsah",
+    "home": "Späť hore",
+    "label": "Hlavná navigácia"
   },
   "profile": {
     "name": "Ivo Bubeňko, Ing.",
     "role": "Cloud & DevOps Engineer",
     "location": "Trebišov, Slovensko",
     "tagline": "Cloudová infraštruktúra, automatizácia a spoľahlivosť systémov.",
-    "summary": "Cloud & DevOps Engineer so zameraním na automatizáciu infraštruktúry, Kubernetes, nasadzovanie softvéru a bezpečnosť cloudu."
+    "summary": "Cloud & DevOps Engineer so zameraním na automatizáciu infraštruktúry, Kubernetes, nasadzovanie softvéru a bezpečnosť cloudu.",
+    "headline": ["Infraštruktúra.", "Do detailu."],
+    "intro": "Som ",
+    "bio": "Navrhujem a automatizujem cloudovú infraštruktúru, Kubernetes platformy a bezpečné nasadzovanie softvéru."
   },
   "heroCtas": {
-    "projects": "Pozrieť projekty",
-    "experience": "Pracovné skúsenosti",
+    "projects": "Preskúmať výskum",
+    "experience": "Skúsenosti",
     "contact": "Kontakt"
   },
   "projectCtas": {
@@ -29,42 +44,48 @@
     "publication": "Prečítať publikáciu"
   },
   "sections": {
-    "certifications": "Certifikácie",
+    "certifications": "Profesionálne certifikácie",
     "experience": "Pracovné skúsenosti",
     "focus": "Odborné zameranie",
     "about": "O mne",
     "education": "Vzdelanie",
-    "projects": "Projekty a publikácie",
+    "projects": "Výskum a projekty",
     "languages": "Jazyky",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "publication": "Vedecký článok",
+    "project": "Projekt"
   },
   "about": "Profesijne som začínal vo vývoji softvéru, odkiaľ som sa postupne presunul k cloudovej infraštruktúre, automatizácii a spoľahlivosti systémov. Vyštudoval som informatiku na Technickej univerzite v Košiciach. Medzi moje hlavné odborné záujmy patrí cloudová architektúra, bezpečnosť infraštruktúry a zefektívňovanie vývojových procesov.",
-  "focusAreas": [
-    {
+  "focusLabels": {
+    "technologies": "Technológie",
+    "competencies": "Kompetencie"
+  },
+  "focusAreas": {
+    "infrastructure": {
       "title": "Cloudová infraštruktúra",
-      "description": "Návrh infraštruktúry, tvorba Terraform šablón a automatizácia nasadzovania cloudových zdrojov."
+      "description": "Návrh sietí a automatické nasadzovanie cloudových zdrojov pomocou Terraformu."
     },
-    {
+    "kubernetes": {
       "title": "Kubernetes a platformové inžinierstvo",
-      "description": "Správa Kubernetes prostredí a automatizácia nasadzovania aplikácií."
+      "description": "Správa klastrov a nasadzovanie aplikácií cez GitOps."
     },
-    {
+    "delivery": {
       "title": "CI/CD a vývojové procesy",
-      "description": "Tvorba opakovane použiteľných CI/CD pipeline, automatizované kontroly a zlepšovanie vývojových procesov."
+      "description": "Automatizácia kontroly kódu, zostavenia a nasadenia aplikácií."
     },
-    {
+    "reliability": {
       "title": "Monitoring a spoľahlivosť systémov",
-      "description": "Monitoring, centralizovaný zber logov, diagnostika problémov a obnova infraštruktúry."
+      "description": "Zber metrík a logov, diagnostika incidentov a obnova služieb."
     },
-    {
+    "security": {
       "title": "Cloudová bezpečnosť a DevSecOps",
-      "description": "Správa prístupov, bezpečnosť infraštruktúry a automatizácia bezpečnostných kontrol."
+      "description": "Riadenie prístupov, bezpečnostné kontroly a podpisovanie artefaktov."
     },
-    {
+    "efficiency": {
       "title": "Optimalizácia infraštruktúry a nákladov",
-      "description": "Analýza využitia zdrojov, kapacít infraštruktúry a prevádzkových nákladov."
+      "description": "Plánovanie kapacity podľa využitia zdrojov a nákladov na cloud."
     }
-  ],
+  },
   "projects": [
     {
       "title": "AsphalesQR",
@@ -73,7 +94,20 @@
       "link": "https://asphalesqr.com"
     }
   ],
-  "publications": [],
+  "publications": [
+    {
+      "title": "Mobile Browser Verification of COSE-Signed QR Payloads via Deeplink Invocation",
+      "authors": [
+        "Lenka Bubenkova",
+        "Ivo Bubenko",
+        "Miroslav Murin",
+        "Martin Tomášek"
+      ],
+      "venue": "Acta Informatica Pragensia",
+      "status": "Online pred finálnym vydaním",
+      "link": "https://aip.vse.cz/corproof.php?tartkey=aip-000000-1614"
+    }
+  ],
   "experience": [
     {
       "role": "DevOps Engineer",
@@ -126,21 +160,37 @@
     "text": "Priestor na odbornú diskusiu, profesijné kontakty a spoluprácu.",
     "links": [
       {
-        "title": "E-mail",
-        "variant": "contained",
-        "link": "mailto:ivo.bub@gmail.com"
+        "title": "LinkedIn",
+        "link": "https://www.linkedin.com/in/ivo-bubeňko-07788529a"
       },
       {
         "title": "GitHub",
         "link": "https://github.com/ivobubenko"
-      },
-      {
-        "title": "LinkedIn",
-        "link": "https://www.linkedin.com/in/ivo-bubenko-07788529a/"
       }
-    ]
+    ],
+    "linkedin": "Napíšte mi na LinkedIn"
   },
   "footer": {
-    "builtWith": "Vytvorené pomocou Reactu, TypeScriptu a Material UI."
+    "builtWith": "Vytvorené pomocou Reactu a TypeScriptu."
+  },
+  "topology": {
+    "label": "Preskúmať oblasti zamerania",
+    "nodes": [
+      "Cloud",
+      "Kubernetes",
+      "CI/CD",
+      "Monitoring",
+      "Bezpečnosť",
+      "Efektivita"
+    ],
+    "iac": "Infraštruktúra ako kód",
+    "pause": "Pozastaviť animácie",
+    "play": "Spustiť animácie"
+  },
+  "meta": {
+    "title": "Ivo Bubeňko | Cloud a DevOps inžinier",
+    "description": "Ivo Bubeňko, cloud a DevOps inžinier so zameraním na AWS, Kubernetes, Terraform, automatizáciu CI/CD, spoľahlivosť a bezpečnosť infraštruktúry.",
+    "social": "Skúsenosti Iva Bubeňka s cloudovou infraštruktúrou, odborné certifikácie a výskum overovania digitálne podpísaných QR kódov.",
+    "imageAlt": "Ivo Bubeňko, Cloud & DevOps Engineer, s ilustráciou oblastí cloudového inžinierstva."
   }
 }

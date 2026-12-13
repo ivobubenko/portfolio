@@ -1,41 +1,15 @@
-import { StrictMode, useEffect, useMemo, useState } from 'react'
-import { createRoot } from 'react-dom/client'
-import { CssBaseline, ThemeProvider } from '@mui/material'
-import '@fontsource-variable/manrope'
-import './index.css'
-import App from './App.tsx'
-import { colorTokens, createAppTheme, type ColorMode } from './theme.ts'
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import '@fontsource-variable/manrope';
+import './theme.css';
+import './index.css';
+import App from './App';
+import { defaultLanguage, languagePaths, supportedLanguages } from './i18n/portfolio';
 
-function getInitialColorMode(): ColorMode {
-  const savedMode = localStorage.getItem('portfolio-color-mode');
-  if (savedMode === 'light' || savedMode === 'dark') return savedMode;
-
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-export function Root() {
-  const [colorMode, setColorMode] = useState<ColorMode>(getInitialColorMode);
-  const theme = useMemo(() => createAppTheme(colorMode), [colorMode]);
-
-  useEffect(() => {
-    localStorage.setItem('portfolio-color-mode', colorMode);
-    document.documentElement.style.colorScheme = colorMode;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', colorTokens[colorMode].background);
-  }, [colorMode]);
-
-  return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <App
-        colorMode={colorMode}
-        onColorModeChange={() => setColorMode((current) => current === 'light' ? 'dark' : 'light')}
-      />
-    </ThemeProvider>
-  );
-}
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Root />
-  </StrictMode>,
-)
+const root = document.getElementById('root')!;
+const language = supportedLanguages.find(code => languagePaths[code] === location.pathname)
+  ?? defaultLanguage;
+document.documentElement.lang = language;
+const page = <StrictMode><App language={language} /></StrictMode>;
+if (root.hasChildNodes()) hydrateRoot(root, page);
+else createRoot(root).render(page);

@@ -11,13 +11,16 @@ npm ci
 npm run dev
 ```
 
-Before opening a pull request, check the code with `npm run lint` and `npm run build`.
+Run `npm run lint` then `npm test` and `npm run validate:seo` before opening a pull request. The test command runs the production build, including TypeScript checks, and tests the generated pages.
+
+The production build prerenders English at `/` and Slovak at `/sk/` with localized metadata. Run `npm run preview` after building to test the static HTML and React hydration locally.
 
 ## 🗂️ Repository structure
 
 | Path                             | What lives there                                    |
 | -------------------------------- | --------------------------------------------------- |
-| `src/`                           | React app, styles, and theme                        |
+| `src/`                           | React app, styles, and prerender entry point        |
+| `scripts/`                       | Static page generation and production tests         |
 | `src/components/`, `src/layout/` | Page sections and shared layout                     |
 | `src/i18n/`                      | English and Slovak content                          |
 | `src/assets/`, `public/`         | Images and static files                             |
@@ -28,11 +31,13 @@ Before opening a pull request, check the code with `npm run lint` and `npm run b
 
 | Branch | GitHub environment | Site                                                      |
 | ------ | ------------------ | --------------------------------------------------------- |
-| `dev`  | `dev`              | [🧪 Development site](https://d2yqc7kwqij02v.cloudfront.net) |
-| `main` | `prod`             | [🌐 Production site](https://d1iow15lsokf9h.cloudfront.net)  |
+| `dev`  | `dev`              | Public development site with `noindex, nofollow` |
+| `main` | `prod`             | [🌐 Production site](https://ivobubenko.com/)  |
 
 Both environments use the same app code and CloudFormation template. Configure separate AWS roles, stack names, domains, and certificates in their GitHub environments.
 
 On a push to `dev` or `main`, `main.yaml` checks what changed. It calls `infrastructure.yaml` to deploy the CloudFormation stack when infrastructure changes, then calls `website.yaml` to build the site, sync it to the stack's S3 bucket, and invalidate CloudFront. Site changes alone deploy only the website; infrastructure changes also redeploy the website after the stack succeeds.
 
 Each GitHub environment needs `INFRA_ROLE_ARN`, `S3CF_ROLE_ARN`, `CFN_ROLE`, `STACK_NAME`, and `DOMAIN_NAME` as variables, plus `ACM_ARN` as a secret. Deployments use AWS OIDC authentication in `eu-central-1`.
+
+See the [deployment checklist](docs/seo.md#deployment-checklist) for environment checks and DNS ownership. The existing Google verification TXT record is managed separately from the portfolio stack.

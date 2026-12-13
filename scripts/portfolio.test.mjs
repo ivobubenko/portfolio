@@ -1,0 +1,50 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+
+const read = path => readFileSync(path, 'utf8');
+for (const [lang, file, locale] of [['en', 'index.html', 'eng'], ['sk', 'sk/index.html', 'svk']]) {
+  const page = read('dist/' + file);
+  const content = JSON.parse(read('src/i18n/text-' + locale + '.json'));
+  const metadata = JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+  const person = metadata['@graph'].find(node => node['@type'] === 'Person');
+  const article = metadata['@graph'].find(node => node['@type'] === 'ScholarlyArticle');
+
+  test(lang + ' renders crawlable content and navigation', () => {
+    assert.ok(page.includes('<html lang="' + lang + '">'));
+    assert.equal(person.name, 'Ivo Bubeňko');
+    for (const { company, period } of content.experience) {
+      assert.ok(page.includes(company) && page.includes(period));
+    }
+    const ids = [...page.matchAll(/ id="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(ids.length, new Set(ids).size);
+    for (const [, target] of page.matchAll(/ href="#([^"]+)"/g)) assert.ok(ids.includes(target), target);
+    for (const [, asset] of page.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) assert.ok(existsSync('dist' + asset), asset);
+  });
+
+  test(lang + ' keeps the credentials and preliminary publication separate', () => {
+    assert.equal(person.hasCredential.length, 3);
+    for (const { url } of person.hasCredential) {
+      assert.match(url, /^https:\/\/www\.credly\.com\/badges\/[a-f0-9-]+\/public_url$/);
+      assert.ok(page.includes('href="' + url + '"'));
+    }
+    assert.equal(article.url, 'https://aip.vse.cz/corproof.php?tartkey=aip-000000-1614');
+    assert.ok(page.includes('href="' + article.url + '"'));
+    assert.ok(page.includes(content.publications[0].status));
+    assert.equal(article.datePublished, undefined);
+  });
+
+  test(lang + ' uses LinkedIn for contact', () => {
+    const section = page.match(/<section id="contact".*?<\/section>/s)[0];
+    const linkedIn = content.contact.links.find(item => item.title === 'LinkedIn').link;
+    assert.equal(new URL(linkedIn).hostname, 'www.linkedin.com');
+    assert.ok(section.includes('href="' + linkedIn + '"'));
+    assert.doesNotMatch(page, /mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);
+  });
+}
+
+test('client bundles contain no email address or mail link', () => {
+  for (const file of readdirSync('dist/assets').filter(name => name.endsWith('.js'))) {
+    assert.doesNotMatch(read('dist/assets/' + file), /mailto:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);
+  }
+});

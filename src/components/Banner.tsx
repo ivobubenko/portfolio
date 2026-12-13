@@ -1,50 +1,39 @@
-import { Stack, Typography, Button, Box } from '@mui/material';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import type { PortfolioContent } from '../i18n/portfolio';
-import sculpture from '../assets/hero-sculpture-1024.webp';
-import sculptureSmall from '../assets/hero-sculpture-640.webp';
+import Icon from './Icon';
+import Topology from './Topology';
 import './Banner.css';
 
-type BannerProps = {
-    profile: PortfolioContent['profile'];
-    ctas: PortfolioContent['heroCtas'];
-};
-
-function Banner({ profile, ctas }: BannerProps) {
-    return (
-        <Box id="home" className="hero-layout" component="section" aria-labelledby="profile-role" sx={{ py: { xs: 8, md: 12 }, scrollMarginTop: 16 }}>
-            <Box className="hero-content" sx={{ maxWidth: 760, minWidth: 0 }}>
-                <Typography color="text.secondary" sx={{ mb: 1.5 }}>{profile.name}</Typography>
-                <Typography id="profile-role" component="h1" variant="h1" sx={{ mb: 2 }}>{profile.role}</Typography>
-                <Typography component="p" variant="h4" sx={{ color: 'primary.main', mb: 2, fontWeight: 500 }}>{profile.tagline}</Typography>
-                <Typography variant="body2" color="text.secondary">{profile.location}</Typography>
-                <Stack direction="row" spacing={{ xs: 1, sm: 2 }} useFlexGap flexWrap="wrap" sx={{ mt: 4, alignItems: 'center', '& > a': { px: { xs: 1.5, sm: 2.5 } } }}>
-                    <Button variant="contained" href="#experience" endIcon={<ArrowForwardIcon sx={{ fontSize: '16px !important' }} />}>
-                        {ctas.experience}
-                    </Button>
-                    <Button variant="text" href="#projects" sx={{ color: 'text.primary' }}>{ctas.projects}</Button>
-                    <Button variant="text" href="#contact" sx={{ color: 'text.secondary' }}>{ctas.contact}</Button>
-                </Stack>
-            </Box>
-            <Box
-                className="hero-sculpture"
-                aria-hidden="true"
-                sx={{ '& img': { filter: (theme) => theme.palette.mode === 'dark' ? 'brightness(0.82) saturate(0.78)' : 'none' } }}
-            >
-                <img
-                    src={sculpture}
-                    srcSet={`${sculptureSmall} 640w, ${sculpture} 1024w`}
-                    sizes="(min-width: 1200px) 408px, (min-width: 900px) 33.6vw, (min-width: 768px) 28.8vw, 1px"
-                    width={1024}
-                    height={1024}
-                    alt=""
-                    decoding="async"
-                    fetchPriority="high"
-                    draggable={false}
-                />
-            </Box>
-        </Box>
-    );
+export default function Banner({ content, paused, onPause }: {
+  content: PortfolioContent; paused: boolean; onPause: () => void;
+}) {
+  const { profile, brand, heroCtas, contact, topology } = content;
+  return (
+    <section className="hero" aria-labelledby="engineer-name engineer-role">
+      <div className="wrap hero-layout">
+        <div className="hero-copy">
+          <p id="engineer-role" className="role mono"><span />{profile.role}</p>
+          <h1 id="headline">{profile.headline[0]} <span>{profile.headline[1]}</span></h1>
+          <p className="intro">{profile.intro}<strong id="engineer-name">{brand.displayName}</strong>. {profile.bio}</p>
+          <div className="actions">
+            <a className="button primary" href="#experience">{heroCtas.experience}<Icon name="down" /></a>
+            <a className="button" href="#projects">{heroCtas.projects}<Icon name="upRight" /></a>
+          </div>
+          <div className="social">
+            <span><Icon name="pin" size={16} />{profile.location}</span>
+            {contact.links.map(({ title, link }) => (title === 'GitHub' || title === 'LinkedIn') &&
+              <a key={link} href={link} target="_blank" rel="noreferrer" aria-label={title}>
+                <Icon name={title} size={20} />
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="art">
+          <Topology content={content} />
+          <button className="pause" aria-label={paused ? topology.play : topology.pause} onClick={onPause}>
+            <Icon name={paused ? 'play' : 'pause'} size={15} />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
 }
-
-export default Banner;

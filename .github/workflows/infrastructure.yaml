@@ -16,6 +16,16 @@ jobs:
       name: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check deployment domain
+        env:
+          DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
+        run: |
+          if [[ "$GITHUB_REF_NAME" == main ]]; then
+            [[ "$DOMAIN_NAME" == ivobubenko.com ]]
+          else
+            [[ -n "$DOMAIN_NAME" && "$DOMAIN_NAME" != ivobubenko.com ]]
+          fi
+
       - name: Configure AWS credentials (OIDC) - INFRA role
         uses: aws-actions/configure-aws-credentials@v5
         with:
@@ -30,5 +40,6 @@ jobs:
             --role-arn "${{ vars.CFN_ROLE }}" \
             --parameter-overrides \
               DomainName="${{ vars.DOMAIN_NAME }}" \
+              EnableWww="${{ vars.ENABLE_WWW || 'false' }}" \
               CertificateArn="${{ secrets.ACM_ARN }}" \
             --no-fail-on-empty-changeset
