@@ -2,25 +2,43 @@
   "brand": {
     "desktopTitle": "IVO BUBEŇKO",
     "mobileTitle": "IVO",
-    "copyrightName": "Ivo Bubeňko, Ing."
+    "copyrightName": "Ivo Bubeňko, Ing.",
+    "displayName": "Ivo Bubeňko"
   },
   "nav": {
     "about": "About",
     "experience": "Experience",
-    "projects": "Projects & Publications",
+    "projects": "Research",
     "certifications": "Certifications",
     "education": "Education",
-    "contact": "Contact"
+    "contact": "Contact",
+    "focus": "Expertise",
+    "menu": "Menu",
+    "appearance": {
+      "label": "Appearance",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "skip": "Skip to content",
+    "home": "Back to top",
+    "label": "Main navigation"
   },
   "profile": {
     "name": "Ivo Bubeňko, Ing.",
     "role": "Cloud & DevOps Engineer",
     "location": "Trebišov, Slovakia",
     "tagline": "Cloud infrastructure, automation and system reliability.",
-    "summary": "Cloud & DevOps Engineer focused on infrastructure automation, Kubernetes, software delivery and cloud security."
+    "summary": "Cloud & DevOps Engineer focused on infrastructure automation, Kubernetes, software delivery and cloud security.",
+    "headline": [
+      "Infrastructure.",
+      "Engineered."
+    ],
+    "intro": "I’m ",
+    "bio": "I build and automate cloud infrastructure, Kubernetes platforms and secure software delivery pipelines."
   },
   "heroCtas": {
-    "projects": "Explore projects",
+    "projects": "Explore research",
     "experience": "View experience",
     "contact": "Get in touch"
   },
@@ -29,42 +47,48 @@
     "publication": "Read publication"
   },
   "sections": {
-    "certifications": "Certifications",
+    "certifications": "Professional certifications",
     "experience": "Professional Experience",
-    "focus": "Engineering Focus",
+    "focus": "Engineering expertise",
     "about": "About Me",
     "education": "Education",
-    "projects": "Projects & Publications",
+    "projects": "Research & projects",
     "languages": "Languages",
-    "contact": "Contact"
+    "contact": "Contact",
+    "publication": "Research paper",
+    "project": "Project"
   },
   "about": "With a background in software development and a master's degree in informatics, my professional focus has shifted towards cloud infrastructure, platform engineering and system reliability. Particularly interested in cloud architecture, infrastructure security and the engineering practices behind reliable software delivery.",
-  "focusAreas": [
-    {
+  "focusLabels": {
+    "technologies": "Technologies",
+    "competencies": "Competencies"
+  },
+  "focusAreas": {
+    "infrastructure": {
       "title": "Cloud Infrastructure",
-      "description": "Infrastructure design, reusable Terraform templates and automated resource provisioning."
+      "description": "Reusable Terraform configurations provision cloud networks and resources."
     },
-    {
+    "kubernetes": {
       "title": "Kubernetes & Platform Engineering",
-      "description": "Management of Kubernetes environments and automation of application deployments."
+      "description": "Cluster administration and application deployments with GitOps."
     },
-    {
+    "delivery": {
       "title": "CI/CD & Software Delivery",
-      "description": "Reusable pipelines, automated validation and development workflow improvements."
+      "description": "Shared pipelines automate builds, code checks and deployments."
     },
-    {
+    "reliability": {
       "title": "Observability & Reliability",
-      "description": "Monitoring, centralized logging, troubleshooting and infrastructure recovery."
+      "description": "Metrics, logs and alerts help diagnose incidents and restore services."
     },
-    {
+    "security": {
       "title": "Cloud Security & DevSecOps",
-      "description": "Access management, infrastructure security and automated security controls."
+      "description": "Access policies, automated security checks and signed build artifacts."
     },
-    {
+    "efficiency": {
       "title": "Infrastructure & Cost Optimization",
-      "description": "Analysis of resource utilization, infrastructure capacity and operational costs."
+      "description": "Resource sizing and capacity planning based on cloud costs and usage."
     }
-  ],
+  },
   "projects": [
     {
       "title": "AsphalesQR",
@@ -73,7 +97,20 @@
       "link": "https://asphalesqr.com"
     }
   ],
-  "publications": [],
+  "publications": [
+    {
+      "title": "Mobile Browser Verification of COSE-Signed QR Payloads via Deeplink Invocation",
+      "authors": [
+        "Lenka Bubenkova",
+        "Ivo Bubenko",
+        "Miroslav Murin",
+        "Martin Tomášek"
+      ],
+      "venue": "Acta Informatica Pragensia",
+      "status": "Online ahead of final publication",
+      "link": "https://aip.vse.cz/corproof.php?tartkey=aip-000000-1614"
+    }
+  ],
   "experience": [
     {
       "role": "DevOps Engineer",
@@ -113,7 +150,9 @@
       "school": "Technical University of Košice – Faculty of Electrical Engineering and Informatics",
       "program": "Informatics, Master's degree (Ing.)",
       "period": "September 2024 – June 2026",
-      "details": ["Master's thesis: Securing QR Code Integrity"]
+      "details": [
+        "Master's thesis: Securing QR Code Integrity"
+      ]
     },
     {
       "school": "Technical University of Košice – Faculty of Electrical Engineering and Informatics",
@@ -121,26 +160,43 @@
       "period": "September 2021 – June 2024"
     }
   ],
-  "languages": ["English – B2", "German – A1"],
+  "languages": [
+    "English – B2",
+    "German – A1"
+  ],
   "contact": {
     "text": "Open to professional connections, technical discussions and collaboration.",
     "links": [
       {
-        "title": "Email",
-        "variant": "contained",
-        "link": "mailto:ivo.bub@gmail.com"
+        "title": "LinkedIn",
+        "link": "https://www.linkedin.com/in/ivo-bubenko-07788529a/"
       },
       {
         "title": "GitHub",
         "link": "https://github.com/ivobubenko"
-      },
-      {
-        "title": "LinkedIn",
-        "link": "https://www.linkedin.com/in/ivo-bubenko-07788529a/"
       }
-    ]
+    ],
+    "linkedin": "Message me on LinkedIn"
   },
   "footer": {
-    "builtWith": "Built with React, TypeScript and Material UI."
+    "builtWith": "Built with React and TypeScript."
+  },
+  "topology": {
+    "label": "Explore engineering expertise",
+    "nodes": [
+      "Cloud",
+      "Kubernetes",
+      "CI/CD",
+      "Observability",
+      "Security",
+      "Efficiency"
+    ],
+    "iac": "Infrastructure as Code",
+    "pause": "Pause animations",
+    "play": "Play animations"
+  },
+  "meta": {
+    "description": "Ivo Bubeňko is a Cloud & DevOps Engineer with experience in cloud infrastructure, automation and software deployment.",
+    "social": "Cloud infrastructure, automation and software deployment."
   }
 }
