@@ -267,3 +267,24 @@ footer a { padding: 14px; }
   .locale a + a::before { margin-left: -9px; padding-right: 5px; }
   .menu-toggle { width: 34px; }
 }
+
+/* Keep navigation usable when scripts are disabled or unavailable. */
+html:not([data-appearance]) :is(.menu-toggle, .appearance, .pause) { display: none; }
+@media (max-width: 900px) {
+  html:not([data-appearance]) header { position: static; }
+  html:not([data-appearance]) nav { flex-wrap: wrap; height: auto; padding-block: 10px; }
+  html:not([data-appearance]) #pages {
+    position: static;
+    order: 1;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 0;
+    gap: 0 16px;
+    background: transparent;
+    border: 0;
+    max-height: none;
+  }
+  html:not([data-appearance]) #pages a { display: block; }
+  html:not([data-appearance]) .nav-contact { display: none; }
+}

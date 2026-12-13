@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { supportedLanguages, type Language, type PortfolioContent } from '../i18n/portfolio';
+import { languagePaths, supportedLanguages, type Language, type PortfolioContent } from '../i18n/portfolio';
 import Icon from '../components/Icon';
 import Appearance from './Appearance';
 
@@ -10,7 +10,6 @@ export default function Navbar({ content, language }: { content: PortfolioConten
   const [open, setOpen] = useState<'pages' | 'appearance' | null>(null);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const appearanceToggle = useRef<HTMLButtonElement>(null);
-
 
   useEffect(() => {
     if (!open) return;
@@ -50,7 +49,7 @@ export default function Navbar({ content, language }: { content: PortfolioConten
         </div>
         <div className="locale">
           {supportedLanguages.map(code => (
-            <a key={code} href={code === 'sk' ? '/sk.html' : '/'} lang={code} hrefLang={code}
+            <a key={code} href={languagePaths[code]} lang={code} hrefLang={code}
               aria-label={code === 'en' ? 'English' : 'Slovenčina'}
               aria-current={language === code ? 'true' : undefined}>{code}</a>
           ))}

@@ -2,6 +2,7 @@ name: Deploy website
 on: workflow_call
 env:
   AWS_REGION: eu-central-1
+  PORTFOLIO_ENV: ${{ github.ref_name == 'main' && 'production' || 'preview' }}
 
 permissions:
   id-token: write
@@ -15,6 +16,16 @@ jobs:
       name: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Build, test and validate upload
+        run: |
+          npm ci
+          npm test
+          npm run validate:seo
+
       - name: Configure AWS credentials (OIDC) - S3 and CF role
         uses: aws-actions/configure-aws-credentials@v5
         with:
@@ -28,6 +39,15 @@ jobs:
           STACK_NAME: ${{ vars.STACK_NAME }}
         run: |
           set -euo pipefail
+
+          TARGET="$(aws cloudformation describe-stacks \
+            --stack-name "$STACK_NAME" \
+            --query "Stacks[0].Outputs[?OutputKey=='PortfolioEnvironment'].OutputValue | [0]" \
+            --output text)"
+          if [[ "$TARGET" != "$PORTFOLIO_ENV" ]]; then
+            echo "::error::Update the stack and verify the target environment before uploading"
+            exit 1
+          fi
 
           SITE_BUCKET="$(aws cloudformation describe-stacks \
             --no-paginate \
@@ -46,14 +66,17 @@ jobs:
           echo "SITE_BUCKET=$SITE_BUCKET" >> "$GITHUB_ENV"
           echo "CF_DISTRIBUTION_ID=$CF_DISTRIBUTION_ID" >> "$GITHUB_ENV"
 
-      - name: Build
-        run: |
-          npm ci
-          npm run build
-
       - name: Upload to S3
         run: |
-          aws s3 sync ./dist "s3://${SITE_BUCKET}/" --delete
+          assets='private,no-store'
+          pages='private,no-store'
+          if [[ "$PORTFOLIO_ENV" == production ]]; then
+            assets='public,max-age=31536000,immutable'
+            pages='public,max-age=0,s-maxage=300,must-revalidate'
+          fi
+          aws s3 cp ./dist/assets/ "s3://${SITE_BUCKET}/assets/" --recursive --cache-control "$assets"
+          aws s3 sync ./dist/ "s3://${SITE_BUCKET}/" --exclude 'assets/*' --delete --cache-control "$pages"
+          aws s3 sync ./dist/assets/ "s3://${SITE_BUCKET}/assets/" --delete --cache-control "$assets"
 
       - name: Invalidate CloudFront
         run: |

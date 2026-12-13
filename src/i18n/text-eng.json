@@ -30,10 +30,7 @@
     "location": "Trebišov, Slovakia",
     "tagline": "Cloud infrastructure, automation and system reliability.",
     "summary": "Cloud & DevOps Engineer focused on infrastructure automation, Kubernetes, software delivery and cloud security.",
-    "headline": [
-      "Infrastructure.",
-      "Engineered."
-    ],
+    "headline": ["Infrastructure.", "Engineered."],
     "intro": "I’m ",
     "bio": "I build and automate cloud infrastructure, Kubernetes platforms and secure software delivery pipelines."
   },
@@ -150,9 +147,7 @@
       "school": "Technical University of Košice – Faculty of Electrical Engineering and Informatics",
       "program": "Informatics, Master's degree (Ing.)",
       "period": "September 2024 – June 2026",
-      "details": [
-        "Master's thesis: Securing QR Code Integrity"
-      ]
+      "details": ["Master's thesis: Securing QR Code Integrity"]
     },
     {
       "school": "Technical University of Košice – Faculty of Electrical Engineering and Informatics",
@@ -160,16 +155,13 @@
       "period": "September 2021 – June 2024"
     }
   ],
-  "languages": [
-    "English – B2",
-    "German – A1"
-  ],
+  "languages": ["English – B2", "German – A1"],
   "contact": {
     "text": "Open to professional connections, technical discussions and collaboration.",
     "links": [
       {
         "title": "LinkedIn",
-        "link": "https://www.linkedin.com/in/ivo-bubenko-07788529a/"
+        "link": "https://www.linkedin.com/in/ivo-bubeňko-07788529a"
       },
       {
         "title": "GitHub",
@@ -196,7 +188,9 @@
     "play": "Play animations"
   },
   "meta": {
-    "description": "Ivo Bubeňko is a Cloud & DevOps Engineer with experience in cloud infrastructure, automation and software deployment.",
-    "social": "Cloud infrastructure, automation and software deployment."
+    "title": "Ivo Bubeňko | Cloud & DevOps Engineer",
+    "description": "Ivo Bubeňko, Cloud & DevOps Engineer specializing in AWS, Kubernetes, Terraform, CI/CD automation, infrastructure reliability and cloud security.",
+    "social": "Explore Ivo Bubeňko’s cloud infrastructure work, engineering experience, certifications and research on signed QR codes.",
+    "imageAlt": "Ivo Bubeňko, Cloud & DevOps Engineer, with an illustration of cloud engineering disciplines."
   }
 }
