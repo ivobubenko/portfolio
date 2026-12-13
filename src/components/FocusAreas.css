@@ -1,0 +1,97 @@
+#focus { padding-block: clamp(32px, 4vw, 60px); }
+#focus h2 { margin-bottom: clamp(20px, 2.2vw, 32px); }
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.focus-grid article {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.focus-grid article:target { border-color: var(--accent); }
+.focus-grid h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.focus-grid svg {
+  color: var(--highlight);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.focus-grid p {
+  margin: 9px 0 12px;
+  font-size: .91rem;
+  line-height: 1.5;
+  color: var(--card-text);
+}
+.focus-grid ul {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+}
+.focus-grid .technologies {
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.focus-grid .technologies li {
+  border-radius: 5px;
+  padding: 3px 7px;
+  color: var(--tag-text);
+  background: var(--tag-bg);
+  font-size: .8rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.focus-grid .competencies {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: .81rem;
+  line-height: 1.55;
+  gap: 1px 15px;
+  /* Clip the separator before the first term on each wrapped line. */
+  overflow: clip;
+}
+.focus-grid .competencies li {
+  position: relative;
+  color: var(--competency-text);
+}
+.focus-grid .competencies li::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: .7em;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--separator);
+}
+
+@media (max-width: 1179px) {
+  .focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .focus-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1359px) {
+  .focus-grid { gap: 12px; }
+  .focus-grid article { padding: 20px; }
+  .focus-grid h3 { font-size: 1.0625rem; gap: 8px; }
+  .focus-grid svg { width: 19px; height: 19px; }
+  .focus-grid p { margin: 6px 0 10px; font-size: .875rem; line-height: 1.45; }
+  .focus-grid .technologies { gap: 4px; margin-bottom: 9px; }
+  .focus-grid .technologies li { font-size: .78rem; padding: 2px 6px; }
+  .focus-grid .competencies { font-size: .78rem; padding-top: 7px; }
+}

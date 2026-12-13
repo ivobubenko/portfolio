@@ -1,0 +1,237 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces and typography */
+  --page: #070a10;
+  --surface: #0c111b;
+  --text: #f2f6fd;
+  --text-secondary: #a4b1c5;
+  --accent: #9dcaff;
+  --highlight: #80e8c9;
+  --border: #202b3a;
+  --focus: #9dcaff;
+  --text-emphasis: #d3dfed;
+  --logo-top: #d0e6ff;
+  --logo-middle: #8bbfff;
+  --logo-base: #528fea;
+  --header-bg: #070a10f2;
+  --header-border: #ffffff12;
+  --nav-text: #b0bacb;
+  --locale-text: #8797ae;
+  --locale-divider: #74859f;
+  --eyebrow: #9baac0;
+  --section-index: #5f86af;
+
+  /* Actions */
+  --control-border: #334056;
+  --control-bg: #101723ab;
+  --control-sheen: #ffffff08;
+  --control-hover: #182333;
+  --control-hover-border: #566984;
+  --action-start: #c2dfff;
+  --action-end: #90bdff;
+  --action-border: #b7d9ff;
+  --action-text: #091525;
+  --action-shadow: #387aff1c;
+  --action-hover: #cbe4ff;
+  --action-hover-border: #def1ff;
+  --action-hover-text: #070a10;
+
+  /* Expertise, timeline and contact */
+  --surface-border: #253043;
+  --card-text: #b6c2d4;
+  --tag-text: #c1deff;
+  --tag-bg: #16263c;
+  --competency-text: #b4c3d8;
+  --separator: #6b9baf;
+  --timeline-ring: #14233a;
+  --timeline-active: #10332d;
+  --marker: #6288af;
+  --contact-halo: #183b6b85;
+
+  /* Hero */
+  --hero-halo: #122a4e85;
+  --hero-ambient: #10213b40;
+  --hero-mobile: #112c55a6;
+  --grid-line: #85baff09;
+  --indicator-ring: #6ef8d512;
+  --indicator-glow: #61fcd888;
+  --headline-start: #c8e3ff;
+  --headline-mid: #86bbff;
+  --headline-end: #659afa;
+  --intro: #a7b3c5;
+  --social: #98a8bd;
+  --social-divider: #334053;
+  --pause: #93a6c2;
+
+  /* Topology */
+  --node-icon: #a3d1ff;
+  --node-label: #d3e1f4;
+  --node-outline: #081121;
+  --node-hover: #579bff99;
+  --wire: #67b2ff;
+  --wire-secondary: #69e1d1;
+  --wire-active: #ddf7ff;
+  --wire-pulse: #ecffff;
+  --board-grid: #699ce4;
+  --board-dash: #66a4f3;
+  --board-cross: #a2cfff;
+  --board-spark: #93ccff;
+  --board-spark-alt: #86ffe4;
+  --mesh: #bfe7ff;
+  --rim-left: #4786dd;
+  --rim-highlight: #c9efff;
+  --rim-center: #4a86d3;
+  --rim-right: #badcff;
+  --edge-left: #315989;
+  --edge-light: #102039;
+  --edge-front: #162949;
+  --edge-corner: #37598a;
+  --edge-side: #0d1930;
+  --edge-end: #0b162c;
+  --edge-right: #275389;
+  --plate-top: #305686;
+  --plate-center: #162d50;
+  --plate-base: #0a1427;
+  --glass-center: #6fbaff;
+  --glass-inner: #327ceb;
+  --glass-outer: #184997;
+  --glass-edge: #548cef;
+  --aura-center: #529aff;
+  --aura-mid: #237bfd;
+  --aura-end: #1c70ff;
+  --wall-outline: #547eb6;
+  --plate-inset: #91beff;
+  --plate-led: #8fffe4;
+  --plate-vent: #6b9fdf;
+  --power-fill: #317ffa;
+  --power-edge: #429cff;
+  --power-line: #9cdfff;
+  --stack-dash: #568ed7;
+  --glass-trim: #a1dfff;
+  --glass-border: #c6edff;
+  --cloud-icon: #ecfbff;
+  --terraform: #b5acff;
+  --cloud-glow: 1;
+  --wire-glow: .55;
+  --popover-shadow: 0 12px 30px #0005;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces and typography */
+  --page: #f8fafc;
+  --surface: #ffffff;
+  --text: #101828;
+  --text-secondary: #475569;
+  --accent: #245da8;
+  --highlight: #096e64;
+  --border: #dce3eb;
+  --focus: #1556a3;
+  --text-emphasis: #26374c;
+  --logo-top: #4381c6;
+  --logo-middle: #245da8;
+  --logo-base: #173f77;
+  --header-bg: #f8fafcf5;
+  --header-border: #dce3eb;
+  --nav-text: #455367;
+  --locale-text: #54657b;
+  --locale-divider: #5d6e84;
+  --eyebrow: #52647c;
+  --section-index: #486688;
+
+  /* Actions */
+  --control-border: #bac9dc;
+  --control-bg: #ffffffe6;
+  --control-sheen: #ffffffff;
+  --control-hover: #e9f1fb;
+  --control-hover-border: #849ebd;
+  --action-start: #2863ad;
+  --action-end: #1e508e;
+  --action-border: #225697;
+  --action-text: #ffffff;
+  --action-shadow: #245da818;
+  --action-hover: #173f77;
+  --action-hover-border: #173f77;
+  --action-hover-text: #ffffff;
+
+  /* Expertise, timeline and contact */
+  --surface-border: #d6e0ed;
+  --card-text: #475569;
+  --tag-text: #1c518e;
+  --tag-bg: #e9f2ff;
+  --competency-text: #475569;
+  --separator: #58758f;
+  --timeline-ring: #deebfb;
+  --timeline-active: #d2f3eb;
+  --marker: #50759d;
+  --contact-halo: #cae1ff90;
+
+  /* Hero */
+  --hero-halo: #c8ddf999;
+  --hero-ambient: #e3edfc60;
+  --hero-mobile: #cce2ffac;
+  --grid-line: #527eb70e;
+  --indicator-ring: #0f766e13;
+  --indicator-glow: #0f766e2b;
+  --headline-start: #164780;
+  --headline-mid: #245da8;
+  --headline-end: #316bbb;
+  --intro: #45566d;
+  --social: #53657b;
+  --social-divider: #c2cfde;
+  --pause: #435c79;
+
+  /* Topology */
+  --node-icon: #215695;
+  --node-label: #253d58;
+  --node-outline: #f3f8ff;
+  --node-hover: #3979d04d;
+  --wire: #447cc0;
+  --wire-secondary: #137f7b;
+  --wire-active: #084484;
+  --wire-pulse: #154572;
+  --board-grid: #6891c3;
+  --board-dash: #5384be;
+  --board-cross: #466992;
+  --board-spark: #3973b5;
+  --board-spark-alt: #238e85;
+  --mesh: #5a8ecd;
+  --rim-left: #5588c2;
+  --rim-highlight: #abcef4;
+  --rim-center: #3971b5;
+  --rim-right: #749ecb;
+  --edge-left: #82abdb;
+  --edge-light: #c6def7;
+  --edge-front: #e6f0ff;
+  --edge-corner: #97bef2;
+  --edge-side: #a5c4e6;
+  --edge-end: #c5dafa;
+  --edge-right: #6595cf;
+  --plate-top: #ffffff;
+  --plate-center: #eff6ff;
+  --plate-base: #d3e6fb;
+  --glass-center: #f1faff;
+  --glass-inner: #c6e3ff;
+  --glass-outer: #8cbdf7;
+  --glass-edge: #5392dc;
+  --aura-center: #75a4e059;
+  --aura-mid: #4e8bd453;
+  --aura-end: #2867b2;
+  --wall-outline: #608bbf;
+  --plate-inset: #396caa;
+  --plate-led: #08766d;
+  --plate-vent: #3a6eab;
+  --power-fill: #609cdd;
+  --power-edge: #4b88c9;
+  --power-line: #3c7fce;
+  --stack-dash: #4276b2;
+  --glass-trim: #ffffff;
+  --glass-border: #4783c5;
+  --cloud-icon: #15569c;
+  --terraform: #6646b3;
+  --cloud-glow: 0;
+  --wire-glow: .18;
+  --popover-shadow: 0 8px 24px #172f5012;
+}

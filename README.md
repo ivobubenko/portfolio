@@ -11,13 +11,16 @@ npm ci
 npm run dev
 ```
 
-Before opening a pull request, check the code with `npm run lint` and `npm run build`.
+Run `npm run lint` and `npm test` before opening a pull request. The test command runs the production build, including TypeScript checks, and tests the generated pages.
+
+The production build prerenders English at `/` and Slovak at `/sk.html` with localized metadata. Run `npm run preview` after building to test the static HTML and React hydration locally.
 
 ## 🗂️ Repository structure
 
 | Path                             | What lives there                                    |
 | -------------------------------- | --------------------------------------------------- |
-| `src/`                           | React app, styles, and theme                        |
+| `src/`                           | React app, styles, and prerender entry point        |
+| `scripts/`                       | Static page generation and production tests         |
 | `src/components/`, `src/layout/` | Page sections and shared layout                     |
 | `src/i18n/`                      | English and Slovak content                          |
 | `src/assets/`, `public/`         | Images and static files                             |

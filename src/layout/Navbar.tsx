@@ -1,194 +1,66 @@
-import * as React from 'react';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
-import Menu from '@mui/material/Menu';
-import MenuIcon from '@mui/icons-material/Menu';
-import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
-import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
-import Container from '@mui/material/Container';
-import Button from '@mui/material/Button';
-import MenuItem from '@mui/material/MenuItem';
-import Tooltip from '@mui/material/Tooltip';
-import LanguageBtn from '../components/LanguageBtn';
-import type { Language } from '../i18n/portfolio';
-import type { ColorMode } from '../theme';
+import { useEffect, useRef, useState } from 'react';
+import { supportedLanguages, type Language, type PortfolioContent } from '../i18n/portfolio';
+import Icon from '../components/Icon';
+import Appearance from './Appearance';
 
-type NavbarLabels = {
-  about: string;
-  experience: string;
-  projects: string;
-  certifications: string;
-  education: string;
-  contact: string;
-};
+const pages = ['focus', 'experience', 'certifications', 'projects', 'about', 'education', 'contact'] as const;
 
-function Navbar({
-  title,
-  mobileTitle,
-  labels,
-  language,
-  onLanguageChange,
-  colorMode,
-  onColorModeChange,
-}: {
-  title: string;
-  mobileTitle: string;
-  labels: NavbarLabels;
-  language: Language;
-  onLanguageChange: (language: Language) => void;
-  colorMode: ColorMode;
-  onColorModeChange: () => void;
-}) {
-  const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
-  const pages = [
-    { label: labels.certifications, href: '#certifications' },
-    { label: labels.experience, href: '#experience' },
-    { label: labels.about, href: '#about' },
-    { label: labels.education, href: '#education' },
-    { label: labels.projects, href: '#projects' },
-  ];
-  const contactPage = { label: labels.contact, href: '#contact' };
-  const colorModeLabel = colorMode === 'dark'
-    ? (language === 'sk' ? 'Prepnúť na svetlý režim' : 'Use light mode')
-    : (language === 'sk' ? 'Prepnúť na tmavý režim' : 'Use dark mode');
+export default function Navbar({ content, language }: { content: PortfolioContent; language: Language }) {
+  const { brand, nav } = content;
+  const [open, setOpen] = useState<'pages' | 'appearance' | null>(null);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const appearanceToggle = useRef<HTMLButtonElement>(null);
 
-  const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorElNav(event.currentTarget);
-  };
 
-  const handleCloseNavMenu = () => {
-    setAnchorElNav(null);
-  };
+  useEffect(() => {
+    if (!open) return;
+    const region = open === 'pages' ? '#pages, .menu-toggle' : '.appearance';
+    function closeOutside(event: Event) {
+      if (event.target instanceof Element && !event.target.closest(region)) setOpen(null);
+    }
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+    };
+  }, [open]);
 
   return (
-    <AppBar
-      position="sticky"
-      color="default"
-      elevation={0}
-      sx={{
-        bgcolor: 'background.default',
-        backgroundImage: 'none',
-        transition: 'background-color 250ms ease, border-color 250ms ease',
-        borderBottom: '1px solid',
-        borderColor: 'divider',
-      }}
-    >
-      <Container maxWidth="lg">
-        <Toolbar component="nav" aria-label={language === 'sk' ? 'Hlavná navigácia' : 'Main navigation'} disableGutters sx={{ minHeight: { xs: 72, lg: 80 }, gap: 1, flexWrap: 'wrap', py: 1 }}>
-          <Typography
-            variant="h5"
-            noWrap
-            component="a"
-            href="#home"
-            sx={{
-              mr: 2,
-              display: { xs: 'none', lg: 'flex' },
-              fontWeight: 650,
-              fontSize: '0.8125rem',
-              letterSpacing: '0.06em',
-              color: 'text.primary',
-              textDecoration: 'none',
-            }}
-          >
-            {title}
-          </Typography>
-
-          <Box sx={{ display: { xs: 'flex', lg: 'none' } }}>
-            <IconButton
-              size="large"
-              aria-label={language === 'sk' ? 'Otvoriť navigáciu' : 'Open navigation'}
-              aria-controls={anchorElNav ? 'menu-appbar' : undefined}
-              aria-expanded={Boolean(anchorElNav)}
-              aria-haspopup="true"
-              onClick={handleOpenNavMenu}
-              color="inherit"
-            >
-              <MenuIcon sx={{ fontSize: 22 }} />
-            </IconButton>
-            <Menu
-              id="menu-appbar"
-              anchorEl={anchorElNav}
-              anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left',
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'left',
-              }}
-              open={Boolean(anchorElNav)}
-              onClose={handleCloseNavMenu}
-              sx={{ display: { xs: 'block', lg: 'none' } }}
-            >
-              {[...pages, contactPage].map((page) => (
-                <MenuItem key={page.label} component="a" href={page.href} onClick={handleCloseNavMenu}>
-                  {page.label}
-                </MenuItem>
-              ))}
-            </Menu>
-          </Box>
-
-          <Typography
-            variant="h6"
-            noWrap
-            component="a"
-            href="#home"
-            sx={{
-              mr: 2,
-              display: { xs: 'flex', lg: 'none' },
-              flexGrow: 1,
-              fontWeight: 650,
-              fontSize: '0.8125rem',
-              letterSpacing: '0.06em',
-              color: 'text.primary',
-              textDecoration: 'none',
-            }}
-          >
-            {mobileTitle}
-          </Typography>
-
-          <Box sx={{ flex: '1 1 0', minWidth: 0, flexWrap: 'wrap', justifyContent: 'center', display: { xs: 'none', lg: 'flex' } }}>
-            {pages.map((page) => (
-              <Button
-                key={page.label}
-                onClick={handleCloseNavMenu}
-                href={page.href}
-                sx={{ minWidth: 0, px: 1.25, color: 'text.secondary', '&:hover': { color: 'text.primary', bgcolor: 'action.hover' } }}
-              >
-                {page.label}
-              </Button>
-            ))}
-          </Box>
-
-          <Button
-            variant="outlined"
-            color="primary"
-            href={contactPage.href}
-            sx={{ display: { xs: 'none', lg: 'inline-flex' } }}
-          >
-            {contactPage.label}
-          </Button>
-          <Tooltip title={colorModeLabel}>
-            <IconButton
-              aria-label={colorModeLabel}
-              onClick={onColorModeChange}
-              color="inherit"
-              sx={{ ml: { xs: 0, lg: 1 } }}
-            >
-              {colorMode === 'dark' ? <LightModeOutlinedIcon sx={{ fontSize: 20 }} /> : <DarkModeOutlinedIcon sx={{ fontSize: 20 }} />}
-            </IconButton>
-          </Tooltip>
-          <Box>
-            <LanguageBtn language={language} onLanguageChange={onLanguageChange} />
-          </Box>
-        </Toolbar>
-      </Container>
-    </AppBar>
+    <header onKeyDown={event => {
+      if (open && event.key === 'Escape') {
+        setOpen(null);
+        (open === 'pages' ? menuToggle : appearanceToggle).current?.focus();
+      }
+    }}>
+      <a className="skip" href="#home">{nav.skip}</a>
+      <nav className="wrap" aria-label={nav.label}>
+        <a className="brand" href="#home" onClick={() => setOpen(null)}>
+          <svg width="31" height="31" viewBox="0 0 36 36" aria-hidden="true">
+            <use href="/favicon.svg#logo" />
+          </svg>
+          {brand.displayName}
+        </a>
+        <button className="menu-toggle" ref={menuToggle} aria-label={nav.menu} aria-expanded={open === 'pages'}
+          aria-controls="pages" onClick={() => setOpen(open === 'pages' ? null : 'pages')}>
+          <Icon name={open === 'pages' ? 'close' : 'menu'} size={23} />
+        </button>
+        <div id="pages" className={open === 'pages' ? 'expanded' : ''}>
+          {pages.map(page => <a key={page} href={'#' + page} onClick={() => setOpen(null)}>{nav[page]}</a>)}
+        </div>
+        <div className="locale">
+          {supportedLanguages.map(code => (
+            <a key={code} href={code === 'sk' ? '/sk.html' : '/'} lang={code} hrefLang={code}
+              aria-label={code === 'en' ? 'English' : 'Slovenčina'}
+              aria-current={language === code ? 'true' : undefined}>{code}</a>
+          ))}
+        </div>
+        <Appearance labels={nav.appearance} open={open === 'appearance'} trigger={appearanceToggle}
+          onToggle={() => setOpen(open === 'appearance' ? null : 'appearance')} />
+        <a className="button nav-contact" href="#contact" onClick={() => setOpen(null)}>
+          {nav.contact}<Icon name="upRight" size={16} />
+        </a>
+      </nav>
+    </header>
   );
 }
-
-export default Navbar;
