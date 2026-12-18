@@ -40,7 +40,6 @@
     "contact": "Get in touch"
   },
   "projectCtas": {
-    "demo": "Explore AsphalesQR",
     "publication": "Read publication"
   },
   "sections": {
@@ -88,10 +87,20 @@
   },
   "projects": [
     {
+      "title": "terraSVK",
+      "technology": "WebGL",
+      "description": "An interactive 3D map of Slovakia showing railways, roads and power plants. Follow a simulated train ride to explore the elevation profile of its route.",
+      "outcome": "Map data is processed at build time. The browser loads layers on demand and renders the terrain using WebGL.",
+      "link": "https://terrasvk.com/",
+      "cta": "Explore the map"
+    },
+    {
       "title": "AsphalesQR",
       "description": "A solution for verifying digitally signed QR code content directly in the browser, developed as part of a master's thesis.",
       "outcome": "Designed a cloud-based digital signing architecture using AWS KMS and ES256, implemented browser-side public-key verification and deployed the supporting AWS infrastructure.",
-      "link": "https://asphalesqr.com"
+      "link": "https://asphalesqr.com",
+      "technology": "ES256",
+      "cta": "Explore AsphalesQR"
     }
   ],
   "publications": [

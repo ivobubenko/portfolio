@@ -5,16 +5,16 @@ export default function Research({ content }: { content: PortfolioContent }) {
   const { projects, publications, projectCtas, sections } = content;
   return (
     <>
-      {projects.map(({ title, description, outcome, link }) => (
+      {projects.map(({ title, description, outcome, link, technology, cta }) => (
         <article className="project" key={title} data-reveal>
           <div>
-            <span className="mono">{sections.project} / ES256</span>
+            <span className="mono">{sections.project} / {technology}</span>
             <h3>{title}</h3>
           </div>
           <div>
             <p>{description}</p>
             <p>{outcome}</p>
-            <a className="button" href={link} target="_blank" rel="noreferrer">{projectCtas.demo}<Icon name="upRight" /></a>
+            <a className="button" href={link} target="_blank" rel="noreferrer">{cta}<Icon name="upRight" /></a>
           </div>
         </article>
       ))}
