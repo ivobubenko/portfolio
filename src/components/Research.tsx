@@ -16,6 +16,14 @@ export default function Research({ content }: { content: PortfolioContent }) {
             <p>{outcome}</p>
             <a className="button" href={link} target="_blank" rel="noreferrer">{cta}<Icon name="upRight" /></a>
           </div>
+          {link === 'https://terrasvk.com/' && (
+            <iframe
+              className="project-map"
+              title="terraSVK – interaktívna 3D mapa Slovenska"
+              src="https://terrasvk.com/?view=overview&amp;cam=0%2C0%2C0%2C-0.000003%2C0.808019%2C0.589156&amp;embed=1"
+              loading="lazy"
+            />
+          )}
         </article>
       ))}
       {publications.map(({ title, venue, authors, status, link }) => (

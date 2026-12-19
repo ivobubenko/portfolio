@@ -129,6 +129,15 @@ nav { height: var(--header); gap: 20px; }
 .project h3 { font-size: clamp(2rem, 3.6vw, 3.3rem); margin-top: 14px; }
 .project p + p { margin-top: 12px; }
 .project .button { margin-top: 26px; }
+.project { row-gap: 24px; }
+.project-map {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: clamp(360px, 55vh, 640px);
+  border: 0;
+  border-radius: 16px;
+}
 .project + .project, .paper { border-top: 1px solid var(--border); padding-top: 46px; margin-top: 56px; }
 .paper h3 { font-size: clamp(1.55rem, 2.35vw, 2.25rem); text-wrap: balance; }
 .paper p { margin-block: 14px 8px; }

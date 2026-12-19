@@ -34,6 +34,13 @@ for (const [lang, file, locale] of [['en', 'index.html', 'eng'], ['sk', 'sk/inde
     assert.equal(article.datePublished, undefined);
   });
 
+  test(lang + ' embeds the terraSVK overview once', () => {
+    const frames = page.match(/<iframe[^>]+>/g) ?? [];
+    assert.equal(frames.length, 1);
+    assert.ok(frames[0].includes('loading="lazy"'));
+    assert.ok(frames[0].includes('src="https://terrasvk.com/?view=overview&amp;cam=0%2C0%2C0%2C-0.000003%2C0.808019%2C0.589156&amp;embed=1"'));
+  });
+
   test(lang + ' uses LinkedIn for contact', () => {
     const section = page.match(/<section id="contact".*?<\/section>/s)[0];
     const linkedIn = content.contact.links.find(item => item.title === 'LinkedIn').link;
