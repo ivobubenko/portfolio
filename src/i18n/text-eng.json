@@ -91,6 +91,8 @@
     {
       "title": "terraSVK",
       "architecture": "/terrasvk.svg",
+      "diagramWidth": 1407,
+      "diagramHeight": 819,
       "architectureAlt": "The browser loads the map through CloudFront from private S3 storage. GitHub Actions uses OIDC and AWS STS to deploy files and invalidate the cache.",
       "technology": "WebGL",
       "description": "An interactive 3D map of Slovakia showing railways, roads and power plants. Follow a simulated train ride to explore the elevation profile of its route.",
@@ -101,6 +103,8 @@
     {
       "title": "AsphalesQR",
       "architecture": "/asphalesqr.svg",
+      "diagramWidth": 1080,
+      "diagramHeight": 970,
       "architectureAlt": "The signing API uses AWS KMS. A scheduled Lambda publishes public keys to S3 so browsers can verify signed QR codes using keys fetched through CloudFront.",
       "description": "A solution for verifying digitally signed QR code content directly in the browser, developed as part of a master's thesis.",
       "outcome": "Designed a cloud-based digital signing architecture using AWS KMS and ES256, implemented browser-side public-key verification and deployed the supporting AWS infrastructure.",

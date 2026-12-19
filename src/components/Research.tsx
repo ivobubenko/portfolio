@@ -5,7 +5,7 @@ export default function Research({ content }: { content: PortfolioContent }) {
   const { projects, publications, projectCtas, sections } = content;
   return (
     <>
-      {projects.map(({ title, description, outcome, link, technology, cta, architecture, architectureAlt }) => (
+      {projects.map(({ title, description, outcome, link, technology, cta, architecture, architectureAlt, diagramWidth, diagramHeight }) => (
         <article className="project" key={title} data-reveal>
           <div>
             <span className="mono">{sections.project} / {technology}</span>
@@ -19,7 +19,7 @@ export default function Research({ content }: { content: PortfolioContent }) {
           <details className="architecture">
             <summary>{projectCtas.architecture}</summary>
             <a className="text-link" href={architecture} target="_blank" rel="noreferrer">
-              <img src={architecture} alt={architectureAlt} width="1200" height="800" loading="lazy" />
+              <img src={architecture} alt={architectureAlt} width={diagramWidth} height={diagramHeight} loading="lazy" />
               <span>{projectCtas.fullSize} <Icon name="upRight" /></span>
             </a>
           </details>
