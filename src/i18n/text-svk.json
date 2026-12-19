@@ -40,6 +40,8 @@
     "contact": "Kontakt"
   },
   "projectCtas": {
+    "architecture": "Referenčná architektúra",
+    "fullSize": "Otvoriť diagram v plnej veľkosti",
     "publication": "Prečítať publikáciu"
   },
   "sections": {
@@ -88,6 +90,10 @@
   "projects": [
     {
       "title": "terraSVK",
+      "architecture": "/terrasvk.svg",
+      "diagramWidth": 1407,
+      "diagramHeight": 819,
+      "architectureAlt": "Prehliadač načítava mapu cez CloudFront zo súkromného úložiska S3. GitHub Actions využíva OIDC a AWS STS na nasadenie súborov a invalidáciu cache.",
       "technology": "WebGL",
       "description": "Interaktívna 3D mapa Slovenska zobrazuje železnice, cesty a elektrárne. Pri sledovaní simulovanej jazdy vlaku sa dá preskúmať výškový profil trate.",
       "outcome": "Mapové údaje sa spracúvajú pri zostavení aplikácie. Prehliadač načítava vrstvy podľa potreby a vykresľuje terén pomocou WebGL.",
@@ -96,6 +102,10 @@
     },
     {
       "title": "AsphalesQR",
+      "architecture": "/asphalesqr.svg",
+      "diagramWidth": 1194,
+      "diagramHeight": 1024,
+      "architectureAlt": "Podpisovacie API využíva AWS KMS. Lambda denne publikuje verejné kľúče do S3. Prehliadač ich načíta cez CloudFront a overí podpis QR kódu.",
       "description": "Riešenie na overovanie digitálne podpísaného obsahu QR kódov priamo v prehliadači, vytvorené v rámci diplomovej práce.",
       "outcome": "Návrh architektúry digitálneho podpisovania pomocou AWS KMS a ES256, implementácia overovania verejným kľúčom v prehliadači a nasadenie potrebnej infraštruktúry v AWS.",
       "link": "https://asphalesqr.com",

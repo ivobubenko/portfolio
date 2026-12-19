@@ -34,6 +34,17 @@ for (const [lang, file, locale] of [['en', 'index.html', 'eng'], ['sk', 'sk/inde
     assert.equal(article.datePublished, undefined);
   });
 
+  test(lang + ' links each project to its architecture diagram', () => {
+    for (const project of content.projects) {
+      const card = page.split('<article class="project"').find(part => part.includes('<h3>' + project.title + '</h3>'));
+      assert.ok(card?.includes('href="' + project.architecture + '"'));
+      assert.ok(!card.includes('src="' + project.architecture + '"'), 'Defer image requests until expansion');
+      assert.ok(project.architectureAlt.trim());
+      assert.ok(read('dist' + project.architecture).includes('viewBox="0 0 ' + project.diagramWidth + ' ' + project.diagramHeight + '"'));
+      assert.ok(existsSync('dist' + project.architecture));
+    }
+  });
+
   test(lang + ' embeds the terraSVK overview once', () => {
     const frames = page.match(/<iframe[^>]+>/g) ?? [];
     assert.equal(frames.length, 1);
