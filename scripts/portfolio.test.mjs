@@ -34,6 +34,16 @@ for (const [lang, file, locale] of [['en', 'index.html', 'eng'], ['sk', 'sk/inde
     assert.equal(article.datePublished, undefined);
   });
 
+  test(lang + ' links each project to its architecture diagram', () => {
+    for (const project of content.projects) {
+      const card = page.split('<article class="project"').find(part => part.includes('<h3>' + project.title + '</h3>'));
+      assert.ok(card?.includes('href="' + project.architecture + '"'));
+      assert.ok(card.includes('src="' + project.architecture + '"'));
+      assert.ok(card.includes(project.architectureAlt));
+      assert.ok(existsSync('dist' + project.architecture));
+    }
+  });
+
   test(lang + ' uses LinkedIn for contact', () => {
     const section = page.match(/<section id="contact".*?<\/section>/s)[0];
     const linkedIn = content.contact.links.find(item => item.title === 'LinkedIn').link;
