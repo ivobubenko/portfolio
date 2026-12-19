@@ -155,7 +155,8 @@ def check_discovery():
 
 def check_files():
     allowed = {'index.html', 'sk/index.html', '404.html', 'robots.txt', 'favicon.svg', 'site.webmanifest',
-               'appearance.js', 'social-en.png', 'social-sk.png', 'icon-180.png', 'icon-192.png', 'icon-512.png'}
+               'appearance.js', 'social-en.png', 'social-sk.png', 'icon-180.png', 'icon-192.png', 'icon-512.png',
+               'terrasvk.svg', 'asphalesqr.svg'}
     if PUBLIC:
         allowed.add('sitemap.xml')
     for file in DIST.rglob('*'):

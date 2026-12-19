@@ -57,7 +57,7 @@ Resources:
         Name: !Sub '${AWS::StackName}-headers'
         SecurityHeadersConfig:
           ContentSecurityPolicy:
-            ContentSecurityPolicy: "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; style-src 'self'"
+            ContentSecurityPolicy: "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; frame-src https://terrasvk.com; form-action 'none'; script-src 'self'; style-src 'self'"
             Override: true
           ContentTypeOptions:
             Override: true

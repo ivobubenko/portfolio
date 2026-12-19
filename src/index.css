@@ -129,7 +129,50 @@ nav { height: var(--header); gap: 20px; }
 .project h3 { font-size: clamp(2rem, 3.6vw, 3.3rem); margin-top: 14px; }
 .project p + p { margin-top: 12px; }
 .project .button { margin-top: 26px; }
-.paper { border-top: 1px solid var(--border); padding-top: 46px; margin-top: 56px; }
+.project { row-gap: 24px; }
+.project-map {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: clamp(360px, 55vh, 640px);
+  border: 0;
+  border-radius: 16px;
+}
+.architecture {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.architecture summary, .architecture span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: .94rem;
+  font-weight: 650;
+}
+.architecture summary {
+  justify-content: space-between;
+  padding: 14px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+.architecture summary::-webkit-details-marker { display: none; }
+.architecture summary:hover, .architecture a:hover span { color: var(--text); }
+.architecture[open] summary svg { transform: rotate(180deg); }
+.architecture a { display: block; padding: 0 clamp(6px, 1.5vw, 18px); }
+.architecture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 8%);
+}
+.architecture span { justify-content: flex-end; padding: 12px 4px; }
+.project + .project, .paper { border-top: 1px solid var(--border); padding-top: 46px; margin-top: 56px; }
 .paper h3 { font-size: clamp(1.55rem, 2.35vw, 2.25rem); text-wrap: balance; }
 .paper p { margin-block: 14px 8px; }
 .paper small { color: var(--accent); }
@@ -182,7 +225,7 @@ footer a { padding: 14px; }
   .section h2 span { display: block; margin-bottom: 12px; }
   .project { gap: 16px; }
   .background { gap: 40px; }
-  .paper { margin-top: 40px; padding-top: 34px; }
+  .project + .project, .paper { margin-top: 40px; padding-top: 34px; }
   .credentials { padding-bottom: 44px; }
   .credentials > div { grid-template-columns: 1fr; gap: 24px; margin-top: 30px; }
   .credentials a { flex-direction: row; text-align: left; justify-content: flex-start; padding: 0; margin: auto; width: min(100%, 340px); gap: 22px; }
