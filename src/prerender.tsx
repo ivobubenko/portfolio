@@ -48,13 +48,14 @@ export function render({ language, url }: typeof pages[number], production: bool
           '@type': 'EducationalOccupationalCredential', name, url: credentialUrl,
         })),
       },
-      ...publications.map(({ title, authors, venue, link, status }) => ({
+      ...publications.map(({ title, authors, venue, link, status, datePublished }) => ({
         '@type': 'ScholarlyArticle',
         '@id': link,
         name: title,
         headline: title,
         url: link,
         creativeWorkStatus: status,
+        datePublished,
         author: authors.map(name => name === 'Ivo Bubenko' ? { '@id': personId } : { '@type': 'Person', name }),
         isPartOf: { '@type': 'Periodical', name: venue },
       })),

@@ -34,17 +34,17 @@ export default function Research({ content }: { content: PortfolioContent }) {
           />
         </article>
       ))}
-      {publications.map(({ title, venue, authors, status, link }) => (
+      {publications.map(({ title, venue, authors, status, displayDate, datePublished, link }) => (
         <article className="paper" key={title} data-reveal>
           <div>
             <span className="mono">{sections.publication}</span>
             <p>{venue}</p>
-            <small>{status}</small>
+            <small>{status} · <time dateTime={datePublished}>{displayDate}</time></small>
           </div>
           <div>
             <h3 lang="en">{title}</h3>
             <p>{authors.join(', ')}</p>
-            <a className="text-link" href={link} target="_blank" rel="noreferrer">{projectCtas.publication}<Icon name="upRight"/></a>
+            <a className="text-link" href={link} target="_blank" rel="noreferrer">{projectCtas.publication} · DOI {link.replace('https://doi.org/', '')}<Icon name="upRight"/></a>
           </div>
         </article>
       ))}
