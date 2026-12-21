@@ -22,16 +22,18 @@ for (const [lang, file, locale] of [['en', 'index.html', 'eng'], ['sk', 'sk/inde
     for (const [, asset] of page.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) assert.ok(existsSync('dist' + asset), asset);
   });
 
-  test(lang + ' keeps the credentials and preliminary publication separate', () => {
+  test(lang + ' keeps the credentials and published article separate', () => {
     assert.equal(person.hasCredential.length, 3);
     for (const { url } of person.hasCredential) {
       assert.match(url, /^https:\/\/www\.credly\.com\/badges\/[a-f0-9-]+\/public_url$/);
       assert.ok(page.includes('href="' + url + '"'));
     }
-    assert.equal(article.url, 'https://aip.vse.cz/corproof.php?tartkey=aip-000000-1614');
+    assert.equal(article.url, 'https://doi.org/10.18267/j.aip.331');
     assert.ok(page.includes('href="' + article.url + '"'));
     assert.ok(page.includes(content.publications[0].status));
-    assert.equal(article.datePublished, undefined);
+    assert.equal(article.datePublished, '2026-12-07');
+    assert.ok(page.includes('<time dateTime="' + article.datePublished + '">'));
+    assert.equal(article.creativeWorkStatus, lang === 'sk' ? 'Publikované online' : 'Published online');
   });
 
   test(lang + ' links each project to its architecture diagram', () => {
